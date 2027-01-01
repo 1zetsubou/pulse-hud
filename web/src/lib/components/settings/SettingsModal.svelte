@@ -67,6 +67,14 @@
   let selectedIndicator = $state<IndicatorId>('hunger');
   let speedoVehTab = $state<SpeedoVehicleType>('car');
   let vehPreviewPreset = $state<'car' | 'boat' | 'air' | 'passenger'>('car');
+  let vehPreviewHostW = $state(0);
+  let vehPreviewDockW = $state(0);
+  let vehPreviewDockH = $state(0);
+  const vehPreviewScale = $derived(
+    vehPreviewHostW > 0 && vehPreviewDockW > 0
+      ? Math.min(0.88, Math.max(0.35, (vehPreviewHostW - 26) / vehPreviewDockW))
+      : 0.62
+  );
   let vehPreviewState = $state<VehicleControlsState>({
     category: 'land',
     isBike: false,
@@ -2864,17 +2872,28 @@
           </div>
 
           <div
-            class="pulse-scroll flex min-h-[126px] items-center justify-center overflow-x-auto rounded-lg border border-white/[0.07] p-3"
+            bind:clientWidth={vehPreviewHostW}
+            class="flex min-h-[118px] w-full items-center justify-center overflow-hidden rounded-lg border border-white/[0.07] p-3"
             style="background: linear-gradient(155deg, rgba(16, 23, 36, 0.92) 0%, rgba(9, 13, 21, 0.96) 100%);"
           >
-            <div style="zoom: {wide ? 0.72 : 0.58};">
-              <VehicleControlsMenu
-                open={true}
-                inline={true}
-                stateData={vehPreviewState}
-                config={cfg.vehicleMenu}
-                onPreviewAction={handleVehPreviewAction}
-              />
+            <div
+              class="relative shrink-0"
+              style="width: {vehPreviewDockW > 0 ? `${Math.ceil(vehPreviewDockW * vehPreviewScale)}px` : '100%'}; height: {vehPreviewDockH > 0 ? `${Math.ceil(vehPreviewDockH * vehPreviewScale)}px` : '92px'};"
+            >
+              <div
+                bind:offsetWidth={vehPreviewDockW}
+                bind:offsetHeight={vehPreviewDockH}
+                class="absolute top-0 left-0 w-max origin-top-left"
+                style="transform: scale({vehPreviewScale});"
+              >
+                <VehicleControlsMenu
+                  open={true}
+                  inline={true}
+                  stateData={vehPreviewState}
+                  config={cfg.vehicleMenu}
+                  onPreviewAction={handleVehPreviewAction}
+                />
+              </div>
             </div>
           </div>
           <div class="text-[10px] text-muted">{hudStore.t('vehcontrol.shortcut_hint')}</div>
