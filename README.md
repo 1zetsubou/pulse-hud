@@ -1,135 +1,278 @@
-# pulse-hud
+<div align="center">
 
-A free, open-source **Multi-Framework FiveM HUD** (`Qbox` · `QBCore` · `ESX Legacy` · `Standalone`) built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS**.
+# PULSE HUD
 
-## Framework Compatibility (Auto-Detected)
+**A free, open-source, ultra-optimized Multi-Framework FiveM HUD**  
+Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** — ready for **Qbox**, **QBCore**, **ESX Legacy**, and **Standalone** out of the box.
 
-Only **`ox_lib`** is required — `Config.Framework = 'auto'` automatically detects and adapts to your server:
+<!-- Live GitHub Stats & Analytics -->
+<p>
+  <a href="https://github.com/1zetsubou/pulse-hud">
+    <img src="https://komarev.com/ghpvc/?username=1zetsubou-pulse-hud&label=Views&color=0ea5e9&style=for-the-badge" alt="Repository Views" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/releases">
+    <img src="https://img.shields.io/github/downloads/1zetsubou/pulse-hud/total?style=for-the-badge&logo=github&label=Downloads&color=10b981&labelColor=0d1117" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/tags">
+    <img src="https://img.shields.io/github/v/tag/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Version&color=38bdf8&labelColor=0d1117" alt="Latest Version" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/stargazers">
+    <img src="https://img.shields.io/github/stars/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Stars&color=f59e0b&labelColor=0d1117" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/network/members">
+    <img src="https://img.shields.io/github/forks/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Forks&color=8b5cf6&labelColor=0d1117" alt="GitHub Forks" />
+  </a>
+</p>
 
-| Framework | Needs & Vitals | Player Info & Money | Odometer DB Table | Character KVP |
-|---|---|---|---|---|
-| **Qbox (`qbx_core`)** | `LocalPlayer.state` bags + metadata | `exports.qbx_core:GetPlayerData()` + `ox_inventory` | `player_vehicles` | `citizenid` |
-| **QBCore (`qb-core`)** | `hud:client:UpdateNeeds` + `PlayerData.metadata` | `QBCore.Functions.GetPlayerData()` + `markedbills` / `ox_inventory` | `player_vehicles` | `citizenid` |
-| **ESX Legacy (`es_extended`)** | `esx_status:onTick` + `esx:onPlayerDeath` / `esx:onPlayerSpawn` | `ESX.GetPlayerData()` + `esx:setJob` / `esx:setAccountMoney` | `owned_vehicles` | `identifier` |
-| **Standalone** | Native GTA V HP/Armor/Stamina/Oxygen + optional `hud:client:UpdateNeeds` | Server ID, Clock, Active Weapon (optional `Config.PlayerInfo.customGetter`) | Bounded Server KVP | Account KVP |
+<!-- Live Repository Activity & Technical Badges -->
+<p>
+  <a href="https://github.com/1zetsubou/pulse-hud/commits/main">
+    <img src="https://img.shields.io/github/last-commit/1zetsubou/pulse-hud?style=flat-square&logo=git&label=Last%20Update&color=0284c7&labelColor=0d1117" alt="Last Commit" />
+  </a>
+  <img src="https://img.shields.io/github/repo-size/1zetsubou/pulse-hud?style=flat-square&label=Size&color=334155&labelColor=0d1117" alt="Repository Size" />
+  <a href="https://github.com/1zetsubou/pulse-hud/issues">
+    <img src="https://img.shields.io/github/issues/1zetsubou/pulse-hud?style=flat-square&label=Issues&color=ef4444&labelColor=0d1117" alt="Open Issues" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/1zetsubou/pulse-hud?style=flat-square&label=License&color=10b981&labelColor=0d1117" alt="GPL-3.0 License" />
+  </a>
+  <img src="https://img.shields.io/badge/Resmon-0.00ms%20Idle-22c55e?style=flat-square&labelColor=0d1117" alt="0.00ms Idle Resmon" />
+  <img src="https://img.shields.io/badge/Frameworks-Qbox%20%7C%20QBCore%20%7C%20ESX%20%7C%20Standalone-38bdf8?style=flat-square&labelColor=0d1117" alt="Multi-Framework Support" />
+</p>
 
-## Highlights
+<!-- Quick Navigation -->
+<p>
+  <a href="#-features">Features</a> •
+  <a href="#-framework-compatibility">Compatibility</a> •
+  <a href="#-performance">Performance</a> •
+  <a href="#-installation">Installation</a> •
+  <a href="#-commands--keybinds">Commands &amp; Keybinds</a> •
+  <a href="#-exports--api">Exports</a> •
+  <a href="#-bridges--integrations">Bridges</a> •
+  <a href="#-credits">Credits</a> •
+  <a href="#-license">License</a>
+</p>
 
-- **15 Status Indicator Styles**: `Squircle`, `Rings`, `Bars`, `Minimal` (liquid-fill icon), `Slim`, `Gauges`, `Hex`, `Pills`, `Icon Fill`, `Numbers`, `Cells`, `Arcs`, `Tiles`, `Dots`, and `Inspired` — supports Health, Armor, Hunger, Thirst, Stress, Stamina/Oxygen, Voice/Radio/Phone Call (universal native support for `sd-phone`, `lb-phone`, `qs-smartphone`/`qs-smartphone-pro`, and `pma-voice` `callChannel` with `RING`/`CALL` phases, `lb-phone` in-call mute sync, `sd-phone` speakerphone bystander filter + optional **0.00ms idle 3D Voice Range Ring**), Fuel, and **Dynamic Custom Statuses**.
-- **23 Speedometer Models Across 6 Vehicle Classes** *(real-world physics per vehicle type — zero car gear shifts on bicycles, boats, or aircraft; dynamically code-split for ultra-fast NUI startup)*:
-  - **Car (4)**: `LFA Digital`, `S2000 Arch`, `Classic VDO`, `Twin 5-Pod` *(with independent draggable Fuel & Temp satellite pods)*
-  - **Electric / EV (5)**: `EV Sport Cockpit`, `EV Wave Orb`, `EV Drive TFT`, `EV Dual TFT`, `PCX EV RoadSync`
-  - **Motorcycle (7)**: `Street LCD`, `Superbike TFT`, `Neo-Retro Dot`, `Cafe Hybrid`, `Scrambler Glow`, `NMAX Turbo TFT` *(YECVT T/S Mode + VVA + Y-Shift 1-2-3)*, `PCX 160 RoadSync` *(Day/Night TFT)*
-  - **Bicycle (3)**: `Cycle Arc Ring`, `GPS Bike Computer` *(Day/Night Light & Dark LCD)*, `Cycle Minimal` *(human pedaling & freewheel physics)*
-  - **Boat (2)**: `Smart Knob Dial` *(circular OLED rotary bezel)*, `Marine Minimal` *(F/N/R direct-drive hydrodynamic physics)*
-  - **Aircraft — Plane & Helicopter (2)**: `Aviation Smart Knob` *(subtle live artificial horizon)*, `Digital EFIS Glass` *(aerodynamic turbine & governed rotor physics + stall alert)*
-- **Built-in Hybrid Odometer**: Persists owned vehicle mileage to `player_vehicles.mileage` via `oxmysql` *(optional auto-SQL)* with bounded Server KVP fallback for non-owned/spawned vehicles, replicated `vehicleMileage` statebag, batched saves, and server-side anti-spoof validation.
-- **0.00ms Vehicle Controls & Interactive Car Menu**:
-  - **Interactive Vehicle Control Menu (`F6` / `ox_lib` Keybind)**: Live keep-input tactile dock for engine start/stop, blinkers, hazards, seatbelt, cruise control, headlights, interior light, convertible roof, hood/trunk/doors, windows, seat switching, boat anchor, and aircraft landing gear — fully themeable inside Settings Studio with a live auto-synced FiveM Keybinds panel.
-  - **Auto-Defer Seatbelt, Integrated Racing Harness & Native NOS**: Automatically yields if `qbx_seatbelt` (or configured external seatbelt script) is running; otherwise provides full seatbelt keybind (`B`) + windscreen ejection protection. Auto-detects `harness` statebags (pure 4-point racing harness telltale integrated natively across all 7 car & EV speedometers) and vehicle Nitrous (`nitro`/`nitrous`/`hud:client:UpdateNitrous`) with native in-display NOS gauges for motorcycles & EVs and adaptive curved arcs for analog clusters.
-  - **Cruise Control**: `ox_lib` keybind using native `SetVehicleMaxSpeed` with zero idle threads.
-  - **Drive Modes & YECVT Y-Shift**: `ECO / NORMAL / SPORT / RACE` (Car), `ECO / NORMAL / SPORT` (EV), `TOWN / SPORT + Y-Shift 1-3` (CVT/YECVT scooters).
-  - **Turn Signals, Hazard & Boat Anchor**: Optional `ox_lib` keybinds.
-- **Player Info & Active Weapon HUD**: 8 color-synced fill-only Player Info themes (`Masonry`, `Stack`, `Card`, `Minimal`, `Banner`, `Skew`, `Bento`, `Split`), floating `+/-` balance deltas, and 7 zero-blur Frost-Ice Weapon HUD themes with 111 weapon silhouettes.
-- **Calibrated Minimap + Independent Top Compass & Street Bar**: Circle/Square/Rectangle minimap alignment, waypoint edge pin, plus a draggable On-Foot Dial / In-Vehicle Frosted Compass Bar (`Tape`, `Minimal`, `Pill`, `Tactical`) with `Always / On-Foot / Vehicle / Hidden` modes and automatic anti-duplication against the Minimap compass/street.
-- **Hybrid Real MP3 + Synthesized Audio Feedback & Critical Screen Vignette**: Authentic MP3 seatbelt buckle (`puttingseatbelt.mp3`), unbuckle (`seatbelt.mp3`), and seamless looping car dashboard seatbelt alarm (`carseatbeltalarm.mp3`) with **OneSync cabin audio sync** (drivers and passengers inside the same vehicle hear each other buckle/unbuckle), plus lightweight synthesized blinker relay click, two-tone driving door-ajar alarm, low-fuel alert, aviation stall caution tone, and an optional zero-blur radial Screen Vignette on low health (`<= 25%`), low oxygen (`<= 30%`), or high stress (`>= 75%`).
-- **Moveable Drag Editor & Settings Studio (`/hud`)**: Open Layout Editor directly from Settings Studio (`Edit Layout` button) — per-widget disable/restore (`eye-off` button, `Delete`/`Backspace` shortcut, and Hidden restore drawer) plus a Settings HUD Elements master switchboard with automatic anti-duplication (standalone Fuel vs Speedometer Fuel, Vitals-on-Map vs Status Bar, Compass Bar vs Minimap), Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), click-to-select 1px/10px arrow-key nudging, live `X · Y · Scale` coordinate badge, auto-selected vehicle tab in Settings, per-character KVP persistence (`citizenid`/`identifier`), Admin `/hudsetglobal` & `/hudresetglobal` via `GlobalState`, 40+ curated color palettes, live **ID | EN** language toggle, and Cinematic Mode (`/hudcine`).
-
----
-
-## Installation
-
-1. Place `pulse-hud` inside your `resources/` directory (for example `resources/[hud]/pulse-hud`).
-2. Ensure `ox_lib` (and your framework, if using one) starts **before** `pulse-hud` in `server.cfg`:
-   ```cfg
-   ensure ox_lib
-   # Start your framework if applicable:
-   # ensure qbx_core   # Qbox
-   # ensure qb-core    # QBCore
-   # ensure es_extended # ESX Legacy (plus esx_status if used)
-   ensure pma-voice    # Optional (recommended for voice/radio/call indicators)
-   ensure pulse-hud
-   ```
-3. *(Optional)* Set default server locale (`en` or `id`):
-   ```cfg
-   setr ox:locale en
-   ```
-4. *(Optional)* Configure `Config.Framework` (`'auto'` default) or `Config.Mileage.table` (`'auto'` default) in [config/shared.lua](config/shared.lua), and keybinds/fuel/visibility in [config/client.lua](config/client.lua).
-5. Build the NUI (only needed after modifying files inside `web/`):
-   ```powershell
-   cd web
-   npm install
-   npm run check
-   npm run build
-   ```
+</div>
 
 ---
 
-## Commands & Keybinds
+## ✨ Features
 
-| Command | Description | Default Keybind |
+| Category | What's Included |
+|---|---|
+| **Status Indicators** | **15 unique styles** (`Squircle`, `Rings`, `Bars`, `Minimal`, `Slim`, `Gauges`, `Hex`, `Pills`, `Icon Fill`, `Numbers`, `Cells`, `Arcs`, `Tiles`, `Dots`, `Inspired`) covering Health, Armor, Hunger, Thirst, Stress, Stamina/Oxygen, Voice/Radio/Phone, Fuel, and **Dynamic Custom Statuses**. |
+| **23 Speedometers (6 Classes)** | Real-world per-class physics (no car gear shifts on bicycles, boats, or aircraft), native integrated **NOS** & **4-point Racing Harness** gauges, dynamically code-split for fast startup. |
+| **Interactive Car Control Menu** | Live keep-input tactile dock (`F6` via `ox_lib`) for engine, blinkers, hazards, seatbelt, cruise, headlights, interior light, convertible roof, hood/trunk/doors, windows, seat switching, boat anchor, and aircraft landing gear — fully customizable in Settings Studio. |
+| **Hybrid Vehicle Odometer** | Owned vehicles saved to `player_vehicles` (Qbox/QBCore) or `owned_vehicles` (ESX) via `oxmysql` with optional auto-SQL + bounded Server KVP fallback, replicated statebag, batched saves, and server-side anti-spoof rate limiting. |
+| **Calibrated Minimap & Compass** | Circle, Square, and Rectangle minimap alignment with waypoint edge pin, plus independent draggable **On-Foot Dial** & **In-Vehicle Frosted Compass Bar** (`Tape`, `Minimal`, `Pill`, `Tactical`) with automatic anti-duplication. |
+| **Player Info & Weapon HUD** | **8 color-synced Player Info themes** (`Masonry`, `Stack`, `Card`, `Minimal`, `Banner`, `Skew`, `Bento`, `Split`) with `+/-` floating balance deltas + **7 zero-blur Frost-Ice Weapon HUD themes** & **111 weapon silhouettes**. |
+| **Audio & Critical Vignette** | Authentic MP3 seatbelt buckle (`puttingseatbelt.mp3`), unbuckle (`seatbelt.mp3`), and seamless looping car seatbelt alarm (`carseatbeltalarm.mp3`) with **OneSync cabin audio sync** (co-occupants in the same car hear each other buckle/unbuckle), plus synthesized blinker click, two-tone driving door-ajar alarm, low-fuel chime, aircraft stall tone, and critical screen vignette. |
+| **Settings Studio & Drag Editor** | Moveable drag-and-drop editor with Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), 1px/10px arrow-key nudging, per-widget disable/restore (`eye-off` / `Delete`), automatic anti-duplication, 40+ curated palettes, live **EN \| ID** toggle, per-character KVP persistence, Admin server defaults (`/hudsetglobal`), and Cinematic Mode (`/hudcine`). |
+| **Smart Anti-Overlap UI Guard** | Multi-script hide locks (`HideHud`/`ShowHud`) with auto-cleanup on resource stop, plus optional automatic NUI-focus hiding that **never hides during Chat or Notifications**. |
+
+<details>
+<summary><strong>🏎️ View All 23 Speedometer Models Across 6 Vehicle Classes</strong></summary>
+
+<br />
+
+| Vehicle Class | Count | Models |
 |---|---|---|
-| `/hud` | Open / close Settings Studio *(includes Edit Layout button)* | Unbound *(configure in `config/client.lua`)* |
-| `/hudcine` | Toggle Cinematic Mode | Unbound |
-| `/hudsetglobal` | *(Admin)* Save current layout as server default | — |
-| `/hudresetglobal` | *(Admin)* Clear server default preset | — |
+| **Car** | 4 | `LFA Digital` · `S2000 Arch` · `Classic VDO` · `Twin 5-Pod` *(independent draggable Fuel & Temp pods)* |
+| **Electric / EV** | 5 | `EV Sport Cockpit` · `EV Wave Orb` · `EV Drive TFT` · `EV Dual TFT` · `PCX EV RoadSync` |
+| **Motorcycle** | 7 | `Street LCD` · `Superbike TFT` · `Neo-Retro Dot` · `Cafe Hybrid` · `Scrambler Glow` · `NMAX Turbo TFT` *(YECVT T/S Mode + VVA + Y-Shift 1-2-3)* · `PCX 160 RoadSync` *(Day/Night TFT)* |
+| **Bicycle** | 3 | `Cycle Arc Ring` · `GPS Bike Computer` *(Day/Night LCD)* · `Cycle Minimal` *(pedaling & freewheel physics)* |
+| **Boat** | 2 | `Smart Knob Dial` *(circular OLED bezel)* · `Marine Minimal` *(F/N/R direct-drive hydrodynamic physics)* |
+| **Aircraft (Plane & Heli)** | 2 | `Aviation Smart Knob` *(live artificial horizon)* · `Digital EFIS Glass` *(turbine & governed rotor physics + stall alert)* |
 
-All driving & control keybinds (**Vehicle Control Menu `F6`**, **Seatbelt `B`**, **Engine Toggle**, **Cruise Control**, **Drive Mode**, **Y-Shift**, **Left/Right/Hazard Blinkers**, **Boat Anchor**) are registered via `ox_lib` `lib.addKeybind` (`0.00ms` idle), customizable in **`ESC → Settings → Key Bindings → FiveM`**, and live-synced inside Settings Studio (`/hud` → Vehicle Menu).
+</details>
 
 ---
 
-## Exports
+## 🧩 Framework Compatibility
 
-### Client Exports
+Only **`ox_lib`** is required. Leave `Config.Framework = 'auto'` in [config/shared.lua](config/shared.lua) to auto-detect your server automatically:
+
+| Framework | Needs & Vitals | Player Info & Economy | Odometer SQL Table | Character KVP Key |
+|---|---|---|---|---|
+| **Qbox** (`qbx_core`) | `LocalPlayer.state` bags + metadata | `exports.qbx_core:GetPlayerData()` + `ox_inventory` | `player_vehicles` | `citizenid` |
+| **QBCore** (`qb-core`) | `hud:client:UpdateNeeds` + `PlayerData.metadata` | `QBCore.Functions.GetPlayerData()` + `markedbills` / `ox_inventory` | `player_vehicles` | `citizenid` |
+| **ESX Legacy** (`es_extended`) | `esx_status:onTick` + `esx:onPlayerDeath` / `esx:onPlayerSpawn` | `ESX.GetPlayerData()` + `esx:setJob` / `esx:setAccountMoney` | `owned_vehicles` | `identifier` |
+| **Standalone** | Native GTA V HP/Armor/Stamina/Oxygen + optional events | Server ID, Clock, Active Weapon *(+ `customGetter`)* | Bounded Server KVP | Account KVP |
+
+---
+
+## ⚡ Performance
+
+Engineered from the ground up for ultra-low resmon and smooth FiveM CEF FPS:
+
+| State | Typical Resmon | Technical Highlights |
+|---|---|---|
+| **Server-Side** | `0.00ms` | 100% event-driven, zero polling threads, rate-limited OneSync events, bounded RAM cache (2,000 plates) + bounded KVP LRU (400 plates). |
+| **Client On-Foot (Idle)** | `0.00ms – 0.01ms` | Zero `Wait(0)` loops (`stream/minimap.gfx` suppresses native bars), single consolidated adaptive scheduler, event-driven voice/stress/weapons/keybinds. |
+| **Client Driving** | `~0.01ms – 0.03ms` | Single vehicle telemetry thread with Lua 5.4 localized natives, throttled fuel (600ms) / slow telemetry (500ms) / street names (350ms), IPC diffing on all NUI channels. |
+| **NUI / CEF GPU** | Lightweight | **Zero CSS `backdrop-filter: blur`** & **zero CSS shadows**, lazy code-split speedometers & settings modal, self-terminating `requestAnimationFrame` loops, zero dev preview leak in production. |
+
+---
+
+## 🚀 Installation
+
+> **No Node.js required for server owners!** The compiled production NUI (`web/build/`) is already included and ready to drag-and-drop.
+
+### 1. Download & Place Resource
+Clone or download the repository into your server `resources/` directory and make sure the folder is named **`pulse-hud`**:
+```bash
+git clone https://github.com/1zetsubou/pulse-hud.git
+```
+
+### 2. Configure `server.cfg`
+Ensure **`ox_lib`** (and your framework, if used) starts **before** `pulse-hud`:
+```cfg
+ensure ox_lib
+
+# Start your framework (if applicable):
+# ensure qbx_core      # Qbox
+# ensure qb-core       # QBCore
+# ensure es_extended   # ESX Legacy (+ esx_status if used)
+
+ensure pma-voice       # Optional (recommended for voice / radio / phone indicators)
+ensure pulse-hud
+```
+
+### 3. Optional Settings
+- Set default server locale (`en` or `id`) in `server.cfg`:
+  ```cfg
+  setr ox:locale en
+  ```
+- Customize defaults, framework override (`Config.Framework`), or odometer table (`Config.Mileage.table`) in [config/shared.lua](config/shared.lua).
+- Customize commands, default keybinds, seatbelt auto-defer, fuel bridge, and auto-hide rules in [config/client.lua](config/client.lua).
+
+<details>
+<summary><strong>🛠️ For Developers: Building the NUI From Source</strong></summary>
+
+Only required if you modify files inside `web/src/`:
+```bash
+cd web
+npm install
+npm run check
+npm run build
+```
+Run live browser Dev Preview (no FiveM required):
+```bash
+npm run dev
+```
+
+</details>
+
+---
+
+## ⌨️ Commands & Keybinds
+
+### Chat Commands
+| Command | Permission | Description |
+|---|---|---|
+| `/hud` | Everyone | Open / close **Settings Studio** *(includes the **Edit Layout** button)* |
+| `/hudcine` | Everyone | Toggle **Cinematic Mode** |
+| `/hudsetglobal` | `group.admin` | Save your current HUD layout as the server-wide default (`GlobalState`) |
+| `/hudresetglobal` | `group.admin` | Clear the server-wide default preset and fall back to `Config.Defaults` |
+
+### Native FiveM Keybinds (`ox_lib`, `0.00ms` idle)
+All vehicle controls are registered via `lib.addKeybind`, customizable in **`ESC → Settings → Key Bindings → FiveM`**, and **auto-synced live** inside `/hud` → **Vehicle Menu**:
+
+| Action | Default Key | Configurable In |
+|---|---|---|
+| **Vehicle Control Menu** | `F6` | `Config.Keybinds.vehicleControls` / FiveM Key Bindings |
+| **Seatbelt Toggle** | `B` | `Config.Keybinds.seatbelt` / FiveM Key Bindings |
+| **Engine Toggle** | Unbound | `Config.Keybinds.engine` / FiveM Key Bindings |
+| **Cruise Control** | Unbound | `Config.Keybinds.cruise` / FiveM Key Bindings |
+| **Drive Mode (Cycle / Menu)** | Unbound | `Config.Keybinds.driveMode` / `driveModeMenu` |
+| **CVT Y-Shift (1-2-3)** | Unbound | `Config.Keybinds.yShift` / FiveM Key Bindings |
+| **Turn Signals & Hazard** | Unbound | `Config.Keybinds.indicatorLeft` / `Right` / `Hazard` |
+| **Boat Anchor** | Unbound | `Config.Keybinds.boatAnchor` / FiveM Key Bindings |
+
+---
+
+## 🔌 Exports & API
+
+<details>
+<summary><strong>👁️ Visibility & Anti-Overlap UI Locks (Client)</strong></summary>
+
+Multi-script safe: each calling resource holds its own lock (or explicit `reason` key) and automatically releases if that resource stops or restarts. **Chat** and **Notifications** are exempted automatically.
+
 ```lua
--- Visibility & Anti-Overlap UI Locks (multi-script safe, auto-cleans on invoking resource stop)
-exports['pulse-hud']:SetHudVisible(false)          -- locks under invoking resource name
-exports['pulse-hud']:SetHudVisible(true)           -- releases only invoking resource's lock
-exports['pulse-hud']:HideHud('garage_menu')        -- optional explicit reason key
-exports['pulse-hud']:ShowHud('garage_menu')        -- releases explicit reason key
-local visible = exports['pulse-hud']:IsHudVisible()
-local locks = exports['pulse-hud']:GetHudHideLocks()
+-- Per-resource lock (uses GetInvokingResource() automatically)
+exports['pulse-hud']:SetHudVisible(false)
+exports['pulse-hud']:SetHudVisible(true)
+
+-- Shorthand with optional explicit reason key
+exports['pulse-hud']:HideHud('garage_menu')
+exports['pulse-hud']:ShowHud('garage_menu')
+
+-- Utilities & UI modes
+local isVisible = exports['pulse-hud']:IsHudVisible()
+local locks     = exports['pulse-hud']:GetHudHideLocks()
 exports['pulse-hud']:ClearHudHideLocks()
-local framework = exports['pulse-hud']:GetFramework() -- 'qbox' | 'qb' | 'esx' | 'standalone'
--- Also supports: LocalPlayer.state.hideHud = true/false,
--- TriggerEvent('pulse-hud:client:setVisible', bool, reason?),
--- TriggerEvent('hud:client:ToggleHud', bool?),
--- TriggerEvent('qbx_hud:client:hideHud', bool?) / 'qbx_hud:client:showHud',
--- and automatic NUI-focus hiding (Config.Visibility.hideOnNuiFocus = true by default)
--- that automatically exempts Chat and Notifications (ox_lib notify / custom notify).
 exports['pulse-hud']:SetCinematicMode(true)
 exports['pulse-hud']:OpenSettings()
 exports['pulse-hud']:OpenEditor()
 exports['pulse-hud']:ResetSettings()
 
--- Fuel & Odometer
-local fuel = exports['pulse-hud']:GetFuel(vehicle)
-local provider = exports['pulse-hud']:GetFuelProvider()
-local km = exports['pulse-hud']:GetMileage()
-local entKm = exports['pulse-hud']:GetMileageByEntity(vehicle)
-local plateKm = exports['pulse-hud']:GetMileageByPlate('ABC 123')
+local framework = exports['pulse-hud']:GetFramework() -- 'qbox' | 'qb' | 'esx' | 'standalone'
+```
 
--- Seatbelt, Cruise, Drive Mode, Y-Shift & Vehicle Controls
+Also supports `LocalPlayer.state:set('hideHud', true/false, false)` and client events `pulse-hud:client:setVisible`, `hud:client:ToggleHud`, `qbx_hud:client:hideHud`, `qbx_hud:client:showHud`.
+
+</details>
+
+<details>
+<summary><strong>⛽ Fuel, Odometer & Vehicle Controls (Client & Server)</strong></summary>
+
+```lua
+-- Client: Fuel & Odometer
+local fuel     = exports['pulse-hud']:GetFuel(vehicle)
+local provider = exports['pulse-hud']:GetFuelProvider()
+local km       = exports['pulse-hud']:GetMileage()
+local entKm    = exports['pulse-hud']:GetMileageByEntity(vehicle)
+local plateKm  = exports['pulse-hud']:GetMileageByPlate('ABC 123')
+
+-- Client: Seatbelt, Cruise, Drive Mode, Y-Shift & Vehicle Controls
 exports['pulse-hud']:ToggleSeatbelt()
 exports['pulse-hud']:SetSeatbelt(true, false)
 local buckled = exports['pulse-hud']:IsSeatbeltOn()
+
 exports['pulse-hud']:ToggleCruise()
 exports['pulse-hud']:SetCruise(true, 25.0, false)
+local cruiseOn = exports['pulse-hud']:IsCruiseActive()
+
 local mode = exports['pulse-hud']:GetDriveMode()
 exports['pulse-hud']:SetDriveMode('SPORT', false)
 exports['pulse-hud']:CycleDriveMode()
 exports['pulse-hud']:OpenDriveModeMenu()
 exports['pulse-hud']:CycleYShift()
+
 exports['pulse-hud']:ToggleIndicator('hazard') -- 'left' | 'right' | 'hazard'
 exports['pulse-hud']:ToggleBoatAnchor()
-exports['pulse-hud']:ToggleVehicleControls(true) -- toggle interactive Car Control Menu
+exports['pulse-hud']:ToggleVehicleControls(true) -- open/close Car Control Menu
 
+-- Server Exports
+local srvEntKm   = exports['pulse-hud']:GetMileageByEntity(vehicleEntity)
+local srvPlateKm = exports['pulse-hud']:GetMileageByPlate('ABC 123')
+```
+
+</details>
+
+<details>
+<summary><strong>🧬 Player Info, Weapon & Dynamic Custom Status API (Client)</strong></summary>
+
+Custom statuses automatically inherit **all 15 HUD indicator styles**!
+
+```lua
 -- Player Info & Active Weapon
-local pInfo = exports['pulse-hud']:GetPlayerInfo()
+local info   = exports['pulse-hud']:GetPlayerInfo()
 exports['pulse-hud']:RefreshPlayerInfo()
 local weapon = exports['pulse-hud']:GetWeaponInfo()
 
--- Dynamic Custom Status API (auto-inherits all 15 HUD styles!)
+-- Dynamic Custom Status Indicators
 exports['pulse-hud']:AddCustomStatus({
     id = 'bleeding',
     label = 'Bleeding',
@@ -139,32 +282,38 @@ exports['pulse-hud']:AddCustomStatus({
     pulse = true,
     hideZero = true,
 })
-exports['pulse-hud']:UpdateCustomStatus('bleeding', 40) -- or table patch { value = 40, pulse = false }
+exports['pulse-hud']:UpdateCustomStatus('bleeding', 40) -- number or patch table { value = 40, pulse = false }
 exports['pulse-hud']:RemoveCustomStatus('bleeding')
 ```
 
-### Server Exports
-```lua
-local entKm = exports['pulse-hud']:GetMileageByEntity(vehicleEntity)
-local plateKm = exports['pulse-hud']:GetMileageByPlate('ABC 123')
-```
+</details>
 
 ---
 
-## Universal Fuel Bridge
+## 🔗 Bridges & Integrations
 
-Configured via `Config.Fuel.provider` in [config/client.lua](config/client.lua) (`'auto'` default, `'native'`, `'custom'`, or exact resource name). Supports `ox_fuel`, `Renewed-Fuel`, `rcore_fuel`, `ti_fuel`, `lc_fuel`, `LegacyFuel`, `ps-fuel`, `lj-fuel`, `cdn-fuel`, `ND_Fuel`, `qs-fuelstations`, `jg-fuel`, `okokGasStation`, `ak47_fuel`, `cd_fuel`, `dusa_fuel`, `codem-xfuel`, and custom adapters.
-
----
-
-## Credits
-
-- **Inspiration**: [vexxdfn/vexxd_hud](https://github.com/vexxdfn/vexxd_hud)
-- **Svelte 5 + FiveM Boilerplate**: [nurrifqialhusaini/svelte5-fivem](https://github.com/nurrifqialhusaini/svelte5-fivem)
-- **Vehicle Mileage Reference / Compatibility**: [jgscripts/jg-vehiclemileage](https://github.com/jgscripts/jg-vehiclemileage)
+- **Universal Fuel Bridge (`Config.Fuel.provider = 'auto'`)**: Auto-detects `ox_fuel`, `Renewed-Fuel`, `rcore_fuel`, `ti_fuel`, `lc_fuel`, `LegacyFuel`, `ps-fuel`, `lj-fuel`, `cdn-fuel`, `ND_Fuel`, `cc-fuel`, `hyon_gas_station`, `frfuel`, `BigDaddy-Fuel`, `qs-fuelstations`, `jg-fuel`, `okokGasStation`, `ak47_fuel`, `cd_fuel`, `dusa_fuel`, `x-fuel`, `codem-xfuel`/`v2`, `myFuel`, `lyre_fuel`, native fallback, or custom adapters (`customGetter`/`customSetter`).
+- **Voice, Radio & Phone Call Bridge**: Native support for `pma-voice` (+ optional `0.00ms` idle **3D Voice Range Ring**), `sd-phone` *(with speakerphone bystander filter)*, `lb-phone` *(with in-call mute sync)*, `qs-smartphone` / `qs-smartphone-pro`, and universal `callChannel` fallback.
+- **Seatbelt, Harness & Nitrous Auto-Sync**: Auto-defers to `qbx_seatbelt` / `esx_seatbelt` / `seatbelt` / `zyke_seatbelt` if running, auto-detects `harness` statebags, and supports `nitro`/`nitrous`/`nos` statebags + `hud:client:UpdateNitrous`.
 
 ---
 
-## License
+## 🙏 Credits
 
-`pulse-hud` is free, open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for full terms. You are free to use, modify, and share this resource for your community, provided any distributed derivative remains open-source under GPL-3.0 (not resold as closed-source / encrypted escrow).
+A huge thank you to the community projects that inspired and powered parts of this resource:
+
+- **HUD Design & Concept Inspiration**: [vexxdfn/vexxd_hud](https://github.com/vexxdfn/vexxd_hud)
+- **Svelte 5 + FiveM NUI Boilerplate**: [nurrifqialhusaini/svelte5-fivem](https://github.com/nurrifqialhusaini/svelte5-fivem)
+- **Vehicle Mileage Reference & Compatibility**: [jgscripts/jg-vehiclemileage](https://github.com/jgscripts/jg-vehiclemileage)
+
+---
+
+## 📄 License
+
+`pulse-hud` is free, open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for full terms.  
+You are free to use, modify, and share this resource for your community, provided any distributed derivative remains open-source under GPL-3.0 (not resold as closed-source / encrypted escrow).
+
+<div align="center">
+  <br />
+  <strong>If you find <code>pulse-hud</code> useful for your FiveM server, please consider leaving a ⭐ Star on GitHub!</strong>
+</div>
