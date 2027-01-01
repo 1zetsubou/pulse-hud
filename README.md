@@ -7,8 +7,8 @@ Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** â
 
 <!-- Essential Project Badges -->
 <p>
-  <a href="https://github.com/1zetsubou/pulse-hud/tags">
-    <img src="https://img.shields.io/github/v/tag/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Version&color=38bdf8&labelColor=0d1117" alt="Latest Version" />
+  <a href="https://github.com/1zetsubou/pulse-hud/releases/latest">
+    <img src="https://img.shields.io/github/v/release/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Release&color=38bdf8&labelColor=0d1117" alt="Latest Release" />
   </a>
   <img src="https://img.shields.io/badge/Frameworks-Qbox%20%7C%20QBCore%20%7C%20ESX%20%7C%20Standalone-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="Multi-Framework Support" />
   <img src="https://img.shields.io/badge/Resmon-0.00ms%20Idle-22c55e?style=for-the-badge&labelColor=0d1117" alt="0.00ms Idle Resmon" />
@@ -98,7 +98,7 @@ Engineered from the ground up for ultra-low resmon and smooth FiveM CEF FPS:
 > **No Node.js required for server owners!** The compiled production NUI (`web/build/`) is already included and ready to drag-and-drop.
 
 ### 1. Download & Place Resource
-Clone or download the repository into your server `resources/` directory and make sure the folder is named **`pulse-hud`**:
+Download **`pulse-hud.zip`** from the **[Latest Release](https://github.com/1zetsubou/pulse-hud/releases/latest)** and extract the `pulse-hud` folder straight into your server `resources/` directory â€” or clone the repository:
 ```bash
 git clone https://github.com/1zetsubou/pulse-hud.git
 ```
