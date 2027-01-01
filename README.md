@@ -5,39 +5,16 @@
 **A free, open-source, ultra-optimized Multi-Framework FiveM HUD**  
 Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** — ready for **Qbox**, **QBCore**, **ESX Legacy**, and **Standalone** out of the box.
 
-<!-- Live GitHub Stats & Analytics -->
+<!-- Essential Project Badges -->
 <p>
-  <a href="https://github.com/1zetsubou/pulse-hud">
-    <img src="https://komarev.com/ghpvc/?username=1zetsubou-pulse-hud&label=Views&color=0ea5e9&style=for-the-badge" alt="Repository Views" />
-  </a>
-  <a href="https://github.com/1zetsubou/pulse-hud/releases">
-    <img src="https://img.shields.io/github/downloads/1zetsubou/pulse-hud/total?style=for-the-badge&logo=github&label=Downloads&color=10b981&labelColor=0d1117" alt="Total Downloads" />
-  </a>
   <a href="https://github.com/1zetsubou/pulse-hud/tags">
     <img src="https://img.shields.io/github/v/tag/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Version&color=38bdf8&labelColor=0d1117" alt="Latest Version" />
   </a>
-  <a href="https://github.com/1zetsubou/pulse-hud/stargazers">
-    <img src="https://img.shields.io/github/stars/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Stars&color=f59e0b&labelColor=0d1117" alt="GitHub Stars" />
-  </a>
-  <a href="https://github.com/1zetsubou/pulse-hud/network/members">
-    <img src="https://img.shields.io/github/forks/1zetsubou/pulse-hud?style=for-the-badge&logo=github&label=Forks&color=8b5cf6&labelColor=0d1117" alt="GitHub Forks" />
-  </a>
-</p>
-
-<!-- Live Repository Activity & Technical Badges -->
-<p>
-  <a href="https://github.com/1zetsubou/pulse-hud/commits/main">
-    <img src="https://img.shields.io/github/last-commit/1zetsubou/pulse-hud?style=flat-square&logo=git&label=Last%20Update&color=0284c7&labelColor=0d1117" alt="Last Commit" />
-  </a>
-  <img src="https://img.shields.io/github/repo-size/1zetsubou/pulse-hud?style=flat-square&label=Size&color=334155&labelColor=0d1117" alt="Repository Size" />
-  <a href="https://github.com/1zetsubou/pulse-hud/issues">
-    <img src="https://img.shields.io/github/issues/1zetsubou/pulse-hud?style=flat-square&label=Issues&color=ef4444&labelColor=0d1117" alt="Open Issues" />
-  </a>
+  <img src="https://img.shields.io/badge/Frameworks-Qbox%20%7C%20QBCore%20%7C%20ESX%20%7C%20Standalone-0ea5e9?style=for-the-badge&labelColor=0d1117" alt="Multi-Framework Support" />
+  <img src="https://img.shields.io/badge/Resmon-0.00ms%20Idle-22c55e?style=for-the-badge&labelColor=0d1117" alt="0.00ms Idle Resmon" />
   <a href="https://github.com/1zetsubou/pulse-hud/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/1zetsubou/pulse-hud?style=flat-square&label=License&color=10b981&labelColor=0d1117" alt="GPL-3.0 License" />
+    <img src="https://img.shields.io/github/license/1zetsubou/pulse-hud?style=for-the-badge&label=License&color=10b981&labelColor=0d1117" alt="GPL-3.0 License" />
   </a>
-  <img src="https://img.shields.io/badge/Resmon-0.00ms%20Idle-22c55e?style=flat-square&labelColor=0d1117" alt="0.00ms Idle Resmon" />
-  <img src="https://img.shields.io/badge/Frameworks-Qbox%20%7C%20QBCore%20%7C%20ESX%20%7C%20Standalone-38bdf8?style=flat-square&labelColor=0d1117" alt="Multi-Framework Support" />
 </p>
 
 <!-- Quick Navigation -->
@@ -50,7 +27,8 @@ Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** �
   <a href="#-exports--api">Exports</a> •
   <a href="#-bridges--integrations">Bridges</a> •
   <a href="#-credits">Credits</a> •
-  <a href="#-license">License</a>
+  <a href="#-license">License</a> •
+  <a href="#-statistics--star-history">Stats</a>
 </p>
 
 </div>
@@ -313,7 +291,40 @@ A huge thank you to the community projects that inspired and powered parts of th
 `pulse-hud` is free, open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for full terms.  
 You are free to use, modify, and share this resource for your community, provided any distributed derivative remains open-source under GPL-3.0 (not resold as closed-source / encrypted escrow).
 
+---
+
+## 📈 Statistics & Star History
+
 <div align="center">
-  <br />
-  <strong>If you find <code>pulse-hud</code> useful for your FiveM server, please consider leaving a ⭐ Star on GitHub!</strong>
+
+<a href="https://www.star-history.com/#1zetsubou/pulse-hud&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date" />
+  </picture>
+</a>
+
+<p>
+  <a href="https://github.com/1zetsubou/pulse-hud">
+    <img src="https://komarev.com/ghpvc/?username=1zetsubou-pulse-hud&label=Views&color=0ea5e9&style=flat-square" alt="Repository Views" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/releases">
+    <img src="https://img.shields.io/github/downloads/1zetsubou/pulse-hud/total?style=flat-square&logo=github&label=Downloads&color=10b981&labelColor=0d1117" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/stargazers">
+    <img src="https://img.shields.io/github/stars/1zetsubou/pulse-hud?style=flat-square&logo=github&label=Stars&color=f59e0b&labelColor=0d1117" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/network/members">
+    <img src="https://img.shields.io/github/forks/1zetsubou/pulse-hud?style=flat-square&logo=github&label=Forks&color=8b5cf6&labelColor=0d1117" alt="GitHub Forks" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/commits/main">
+    <img src="https://img.shields.io/github/last-commit/1zetsubou/pulse-hud?style=flat-square&logo=git&label=Last%20Update&color=0284c7&labelColor=0d1117" alt="Last Commit" />
+  </a>
+  <img src="https://img.shields.io/github/repo-size/1zetsubou/pulse-hud?style=flat-square&label=Size&color=334155&labelColor=0d1117" alt="Repository Size" />
+</p>
+
+<br />
+<strong>If you find <code>pulse-hud</code> useful for your FiveM server, please consider leaving a ⭐ Star on GitHub!</strong>
+
 </div>
