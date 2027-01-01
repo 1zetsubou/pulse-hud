@@ -28,7 +28,7 @@ Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** �
   <a href="#-bridges--integrations">Bridges</a> •
   <a href="#-credits">Credits</a> •
   <a href="#-license">License</a> •
-  <a href="#-statistics--star-history">Stats</a>
+  <a href="#-statistics--repo-growth">Stats</a>
 </p>
 
 </div>
@@ -293,15 +293,15 @@ You are free to use, modify, and share this resource for your community, provide
 
 ---
 
-## 📈 Statistics & Star History
+## 📈 Statistics & Repo Growth
 
 <div align="center">
 
-<a href="https://www.star-history.com/#1zetsubou/pulse-hud&Date">
+<a href="https://github.com/1zetsubou/pulse-hud/releases">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=1zetsubou/pulse-hud&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/stats/repo-stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./.github/stats/repo-stats-light.svg" />
+    <img alt="Pulse HUD — Downloads, Watchers & Stars Chart" src="./.github/stats/repo-stats-light.svg" />
   </picture>
 </a>
 
@@ -311,6 +311,9 @@ You are free to use, modify, and share this resource for your community, provide
   </a>
   <a href="https://github.com/1zetsubou/pulse-hud/releases">
     <img src="https://img.shields.io/github/downloads/1zetsubou/pulse-hud/total?style=flat-square&logo=github&label=Downloads&color=10b981&labelColor=0d1117" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/1zetsubou/pulse-hud/watchers">
+    <img src="https://img.shields.io/github/watchers/1zetsubou/pulse-hud?style=flat-square&logo=github&label=Watchers&color=38bdf8&labelColor=0d1117" alt="GitHub Watchers" />
   </a>
   <a href="https://github.com/1zetsubou/pulse-hud/stargazers">
     <img src="https://img.shields.io/github/stars/1zetsubou/pulse-hud?style=flat-square&logo=github&label=Stars&color=f59e0b&labelColor=0d1117" alt="GitHub Stars" />
