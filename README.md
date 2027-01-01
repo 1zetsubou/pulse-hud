@@ -166,7 +166,7 @@ npm run dev
 
 ---
 
-## ⌨️ Commands & Keybinds
+## 🎮 Commands & Keybinds
 
 ### Chat Commands
 | Command | Permission | Description |
