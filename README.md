@@ -161,6 +161,7 @@ Configured via `Config.Fuel.provider` in [config/client.lua](config/client.lua) 
 
 - **Inspiration**: [vexxdfn/vexxd_hud](https://github.com/vexxdfn/vexxd_hud)
 - **Svelte 5 + FiveM Boilerplate**: [nurrifqialhusaini/svelte5-fivem](https://github.com/nurrifqialhusaini/svelte5-fivem)
+- **Vehicle Mileage Reference / Compatibility**: [jgscripts/jg-vehiclemileage](https://github.com/jgscripts/jg-vehiclemileage)
 
 ---
 
