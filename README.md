@@ -157,6 +157,13 @@ Configured via `Config.Fuel.provider` in [config/client.lua](config/client.lua) 
 
 ---
 
+## Credits
+
+- **Inspiration**: [vexxdfn/vexxd_hud](https://github.com/vexxdfn/vexxd_hud)
+- **Svelte 5 + FiveM Boilerplate**: [nurrifqialhusaini/svelte5-fivem](https://github.com/nurrifqialhusaini/svelte5-fivem)
+
+---
+
 ## License
 
 `pulse-hud` is free, open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for full terms. You are free to use, modify, and share this resource for your community, provided any distributed derivative remains open-source under GPL-3.0 (not resold as closed-source / encrypted escrow).
