@@ -1,0 +1,497 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Barlow Condensed Status';
+  src: url('./assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf') format('truetype');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse ShareTechMono';
+  src: url('./assets/fonts/ShareTechMono.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Orbitron';
+  src: url('./assets/fonts/Orbitron.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Oxanium';
+  src: url('./assets/fonts/Oxanium.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse ChakraPetch';
+  src: url('./assets/fonts/ChakraPetch-Bold.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Audiowide';
+  src: url('./assets/fonts/Audiowide.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse BarlowCondensed';
+  src: url('./assets/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Teko';
+  src: url('./assets/fonts/Teko.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse BebasNeue';
+  src: url('./assets/fonts/BebasNeue.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse RussoOne';
+  src: url('./assets/fonts/RussoOne.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Michroma';
+  src: url('./assets/fonts/Michroma.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse Nunito';
+  src: url('./assets/fonts/Nunito.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse JetBrainsMono';
+  src: url('./assets/fonts/JetBrainsMono.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse VT323';
+  src: url('./assets/fonts/VT323.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pulse PressStart2P';
+  src: url('./assets/fonts/PressStart2P.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: normal;
+  --pulse-accent: #6be6ff;
+  --pulse-accent-rgb: 107 230 255;
+}
+
+:root,
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  background-color: transparent !important;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom slim scrollbars for Settings modal */
+.pulse-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pulse-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+
+.pulse-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 162, 179, 0.28);
+  border-radius: 9999px;
+}
+
+.pulse-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--pulse-accent-rgb) / 0.45);
+}
+
+/* Subtle range sliders */
+input[type='range'].pulse-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type='range'].pulse-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--pulse-accent, #6be6ff);
+  border: 2px solid #0d1016;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type='range'].pulse-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@keyframes pulse-warn {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-pulse-warn {
+  animation: pulse-warn 1.15s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: opacity;
+}
+
+@keyframes pulse-talk {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+}
+
+.animate-pulse-talk {
+  animation: pulse-talk 0.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-wave-drift {
+  from {
+    transform: translate3d(0px, 0, 0);
+  }
+  to {
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+
+.pulse-wave-motion {
+  animation: pulse-wave-drift 2.8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-heartbeat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  16% {
+    transform: translate3d(0, 0, 0) scale(1.09);
+  }
+  32% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  46% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  62% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: pulse-heartbeat 2.0s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-heartbeat-fast {
+  animation: pulse-heartbeat 0.95s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-gain-pop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(0, 0, 0) scale(1.2);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-gain-pop {
+  animation: pulse-gain-pop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes pulse-halo-burst {
+  0% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.65);
+  }
+}
+
+.animate-halo-burst {
+  animation: pulse-halo-burst 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes pulse-stress-jitter {
+  0%, 84%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  88% {
+    transform: translate3d(-1px, 0.4px, 0) rotate(-2.5deg);
+  }
+  92% {
+    transform: translate3d(1px, -0.4px, 0) rotate(2.5deg);
+  }
+  96% {
+    transform: translate3d(-0.6px, 0, 0) rotate(-1.2deg);
+  }
+}
+
+.animate-stress-jitter {
+  animation: pulse-stress-jitter 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-mic-glow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.07);
+  }
+}
+
+.animate-mic-glow {
+  animation: pulse-mic-glow 1.05s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+/* Crisp icon-only beat animations (zero outer shadows, zero halos, zero ripple outlines) */
+@keyframes pulse-icon-crit {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(0, 0, 0) scale(1.2);
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.72;
+  }
+  58% {
+    transform: translate3d(0, 0, 0) scale(1.12);
+    opacity: 1;
+  }
+  78% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+}
+
+.animate-icon-crit {
+  animation: pulse-icon-crit 1.05s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes pulse-icon-talk {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(0, 0, 0) scale(1.22);
+  }
+  55% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  76% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+}
+
+.animate-icon-talk {
+  animation: pulse-icon-talk 0.92s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.animate-icon-talk-radio {
+  animation: pulse-icon-talk 0.64s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes pulse-speedo-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-6px, 3px, 0) rotate(-1.2deg);
+  }
+  35% {
+    transform: translate3d(5px, -3px, 0) rotate(1deg);
+  }
+  55% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.6deg);
+  }
+  75% {
+    transform: translate3d(3px, -1px, 0) rotate(0.4deg);
+  }
+}
+
+.animate-speedo-shake {
+  animation: pulse-speedo-shake 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@keyframes pulse-crash-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-crash-flash {
+  animation: pulse-crash-flash 520ms ease-out forwards;
+  will-change: opacity;
+}
+
+@keyframes pulse-telemetry-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-telemetry-in {
+  animation: pulse-telemetry-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes pulse-telemetry-drain {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.animate-telemetry-drain {
+  animation-name: pulse-telemetry-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+@keyframes pulse-ring-drain {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: var(--ring-circ, 435);
+  }
+}
+
+.animate-ring-drain {
+  animation-name: pulse-ring-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: stroke-dashoffset;
+}
+
+@keyframes pulse-clock-colon {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+
+.animate-clock-colon {
+  animation: pulse-clock-colon 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: opacity;
+}
+
+@keyframes pulse-delta-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.96);
+  }
+}
+
+.animate-delta-pop {
+  animation: pulse-delta-pop 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}

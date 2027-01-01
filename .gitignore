@@ -1,0 +1,12 @@
+# Dependencies & build caches (keep web/build/ committed so FiveM users can drag-and-drop without Node.js)
+web/node_modules/
+web/.svelte-kit/
+web/*.tsbuildinfo
+*.log
+
+# Local environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
