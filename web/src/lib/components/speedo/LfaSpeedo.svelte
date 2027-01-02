@@ -826,7 +826,7 @@
       <text x="85" y="106" fill="#e2ebf6" stroke="rgba(6, 9, 16, 0.85)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" font-size="10.5" font-weight="600" text-anchor="start">70</text>
       <text x="80" y="129" fill="#e2ebf6" stroke="rgba(6, 9, 16, 0.85)" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" font-size="10.5" font-weight="600" text-anchor="start">40</text>
       <g
-        transform="translate(97, 81) scale(0.84)"
+        transform="translate(105, 72) scale(0.84)"
         fill={coolHot ? DASH_TONE_HEX.red : coolWarm ? '#facc15' : coolCold ? DASH_TONE_HEX.blue : '#dce6f2'}
         stroke="rgba(6, 9, 16, 0.76)"
         stroke-width="1.6"
