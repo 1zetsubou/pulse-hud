@@ -2451,6 +2451,12 @@
             checked={cfg.speedo.odometer}
             onchange={(v) => (settingsStore.draft.speedo.odometer = v)}
           />
+          <ToggleRow
+            label={hudStore.t('speedo.show_nitro_label')}
+            description={hudStore.t('speedo.show_nitro_label_desc')}
+            checked={cfg.speedo.showNitroLabel === true}
+            onchange={(v) => (settingsStore.draft.speedo.showNitroLabel = v)}
+          />
         </div>
 
       {:else if activeTab === 'minimap'}

@@ -25,6 +25,7 @@
     stepSpeedoPhysics,
     syncSpeedoPhysicsTargets,
   } from '$lib/speedoPhysics';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { harnessToneColor, isHarnessCritical } from './speedoUtils';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -699,6 +700,24 @@
         </g>
       </g>
     {/if}
+
+    <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the primary left tachometer (or speedo) pod -->
+    <NitroRimArc
+      cx={speedo.showRpm ? RPM_CX : SPD_CX}
+      cy={speedo.showRpm ? RPM_CY : SPD_CY}
+      r={76.5}
+      startDeg={165}
+      endDeg={235}
+      nitro={vehicle.nitro}
+      active={!compact && vehicle.hasNitro === true}
+      boosting={vehicle.nitroActive === true}
+      glow={false}
+      showLabel={speedo.showNitroLabel === true}
+      strokeWidth={2.9}
+      labelDeg={200}
+      labelOffset={8.5}
+      labelFontSize={7.8}
+    />
 
     <!-- ==================== 2. MAIN LEFT RPM POD (7K AT 12 O'CLOCK) ==================== -->
     {#if speedo.showRpm}

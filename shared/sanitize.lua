@@ -134,6 +134,7 @@ function PulseSanitize.Settings(input, fallback)
         crashPulse = PulseUtils.ToBool(rawSp.crashPulse, defSp.crashPulse),
         tripPops = PulseUtils.ToBool(rawSp.tripPops, defSp.tripPops),
         odometer = PulseUtils.ToBool(rawSp.odometer, defSp.odometer),
+        showNitroLabel = PulseUtils.ToBool(rawSp.showNitroLabel, defSp.showNitroLabel == true),
         colors = {
             needle = PulseUtils.IsValidHexColor(rawSpCol.needle) and rawSpCol.needle or '',
             face = PulseUtils.IsValidHexColor(rawSpCol.face) and rawSpCol.face or '',

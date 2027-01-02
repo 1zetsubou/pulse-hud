@@ -159,6 +159,7 @@
     splitClockParts,
     weatherIconSpec,
   } from './speedoUtils';
+  import NitroRimArc from './NitroRimArc.svelte';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
   interface Props {
@@ -467,6 +468,23 @@
       <line x1={CX + 114.5} y1={CY - 6.5} x2={CX + 114.5} y2={CY + 6.5} stroke="#0f172a" stroke-width="0.7" opacity="0.55" />
       <line x1={CX + 116.8} y1={CY - 5.5} x2={CX + 116.8} y2={CY + 5.5} stroke="#f8fafc" stroke-width="0.6" opacity="0.45" />
     </g>
+
+    <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the cylindrical pod bezel -->
+    <NitroRimArc
+      cx={CX}
+      cy={CY}
+      r={119.5}
+      startDeg={165}
+      endDeg={235}
+      nitro={vehicle.nitro}
+      active={!compact && vehicle.hasNitro === true}
+      boosting={vehicle.nitroActive === true}
+      glow={speedo.glow}
+      showLabel={speedo.showNitroLabel === true}
+      strokeWidth={3.1}
+      labelDeg={200}
+      labelOffset={9}
+    />
 
     <!-- Layer 1: Elevated Outer Cylindrical Housing Barrel Skirt (offset down-right for real tall 3D barrel height!) -->
     <circle cx={CX + 1.6} cy={CY + 3.8} r="115.5" fill="#05070a" />

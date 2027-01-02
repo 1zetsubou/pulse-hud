@@ -354,6 +354,8 @@
     "trip_pops_desc": "Runder 52-mm-Voll-LED-Digital-Pod für Spitzengeschwindigkeit (im Editor verschiebbar)",
     "odometer": "Kilometerzähler",
     "odometer_desc": "Anzeige für Trip A und Gesamtkilometerstand des Fahrzeugs",
+    "show_nitro_label": "Nitro-Beschriftung",
+    "show_nitro_label_desc": "NOS-Text & Prozentanzeige neben der Nitro-Anzeige einblenden",
     "part_colors": "Tacho-Farben",
     "part_colors_desc": "Belasse eine Farbe auf Auto, um das eigene Finish des Tachos zu verwenden.",
     "pc_needle": "Zeiger",

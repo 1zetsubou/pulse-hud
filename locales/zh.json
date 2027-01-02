@@ -354,6 +354,8 @@
     "trip_pops_desc": "达到极速时弹出 52mm 圆形全 LED 数字速度副表（可在拖拽编辑器中移动）",
     "odometer": "里程表",
     "odometer_desc": "显示单程 Trip A 与车辆总里程",
+    "show_nitro_label": "氮气标签",
+    "show_nitro_label_desc": "在氮气进度条旁显示 NOS 文字与百分比读数",
     "part_colors": "仪表盘自定义配色",
     "part_colors_desc": "保持为「自动」即可沿用仪表盘自身的表盘材质配色。",
     "pc_needle": "指针",

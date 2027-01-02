@@ -877,18 +877,20 @@
             stroke={nosBoost ? '#a855f7' : 'none'}
             stroke-width={nosBoost ? '0.8' : '0'}
           />
-          <text
-            x="116"
-            y="121.6"
-            fill={nosColor}
-            font-size="5.3"
-            font-weight="900"
-            text-anchor="middle"
-            letter-spacing="0.04em"
-            class={nosBoost ? 'animate-pulse-warn' : ''}
-          >
-            {nosBoost ? 'BST' : 'NOS'}
-          </text>
+          {#if speedo.showNitroLabel}
+            <text
+              x="116"
+              y="121.6"
+              fill={nosColor}
+              font-size="5.3"
+              font-weight="900"
+              text-anchor="middle"
+              letter-spacing="0.04em"
+              class={nosBoost ? 'animate-pulse-warn' : ''}
+            >
+              {nosBoost ? 'BST' : 'NOS'}
+            </text>
+          {/if}
 
           <!-- Vertical Dark Capsule housing 5 RoadSync NOS Segments -->
           <rect x="111.2" y="123.6" width="9.6" height="21.4" rx="1.4" fill={screenIsLight ? '#1f2937' : '#080c13'} />
@@ -904,17 +906,19 @@
             />
           {/each}
 
-          <text
-            x="116"
-            y="151.4"
-            fill={nosLow ? '#ef4444' : ink}
-            font-size="5.6"
-            font-weight="800"
-            text-anchor="middle"
-            class="tabular-nums"
-          >
-            {nosPct}%
-          </text>
+          {#if speedo.showNitroLabel}
+            <text
+              x="116"
+              y="151.4"
+              fill={nosLow ? '#ef4444' : ink}
+              font-size="5.6"
+              font-weight="800"
+              text-anchor="middle"
+              class="tabular-nums"
+            >
+              {nosPct}%
+            </text>
+          {/if}
         </g>
       {/if}
 

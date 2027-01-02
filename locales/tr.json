@@ -354,6 +354,8 @@
     "trip_pops_desc": "Maksimum hızda açılan yuvarlak 52mm tam LED dijital hız göstergesi (Konum Düzenleyicide taşınabilir)",
     "odometer": "Kilometre Sayacı",
     "odometer_desc": "Trip A ve toplam araç kilometresi göstergesi",
+    "show_nitro_label": "Nitro Etiketi",
+    "show_nitro_label_desc": "Nitro göstergesinin yanında NOS metnini ve yüzdesini göster",
     "part_colors": "Hız Göstergesi Renkleri",
     "part_colors_desc": "Hız göstergesinin kendi yüzeyini kullanmak için rengi Oto olarak bırakın.",
     "pc_needle": "İbre",

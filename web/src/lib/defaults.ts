@@ -766,6 +766,7 @@ export const DEFAULT_SETTINGS: HudSettings = {
     crashPulse: true,
     tripPops: true,
     odometer: true,
+    showNitroLabel: false,
     colors: {
       needle: '',
       face: '',
@@ -1176,6 +1177,8 @@ export const FALLBACK_LOCALE: LocaleDict = {
     trip_pops_desc: 'Round 52mm full-LED digital speed pop-up on peak speed (moveable in Drag Editor)',
     odometer: 'Odometer',
     odometer_desc: 'Trip A and total vehicle mileage readout',
+    show_nitro_label: 'Nitro Label',
+    show_nitro_label_desc: 'Show NOS text & percentage readout alongside the nitrous gauge',
     part_colors: 'Speedometer Colors',
     part_colors_desc: "Leave a color on Auto to use the speedometer's own finish.",
     pc_needle: 'Needle',

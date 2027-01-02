@@ -69,6 +69,7 @@
     stepSpeedoPhysics,
     syncSpeedoPhysicsTargets,
   } from '$lib/speedoPhysics';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { harnessToneColor, isHarnessCritical } from './speedoUtils';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -792,6 +793,23 @@
         <circle cx={CX} cy={CY} r={R_DIAL} />
       </clipPath>
     </defs>
+
+    <!-- Sleek Left Outer-Rim Nitro Arc hugging the LFA wing curvature -->
+    <NitroRimArc
+      cx={CX}
+      cy={CY}
+      r={184.5}
+      startDeg={148}
+      endDeg={212}
+      nitro={vehicle.nitro}
+      active={!compact && vehicle.hasNitro === true}
+      boosting={vehicle.nitroActive === true}
+      glow={speedo.glow}
+      showLabel={speedo.showNitroLabel === true}
+      strokeWidth={3.2}
+      labelDeg={180}
+      labelOffset={10}
+    />
 
     <!-- ==================== 4 SATELLITE CURVED WING GAUGES (FRAMELESS — ZERO BACKING PANEL) ==================== -->
     <!-- Top-Left: Coolant Temperature (40..130 C) -->

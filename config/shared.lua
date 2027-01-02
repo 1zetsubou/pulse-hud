@@ -178,6 +178,7 @@ Config.Defaults = {
         crashPulse = true,
         tripPops = true,
         odometer = true,
+        showNitroLabel = false,
         colors = {
             needle = '',
             face = '',

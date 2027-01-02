@@ -746,6 +746,23 @@
               class={seg.idx < nosLitCount && nosBoost ? 'animate-pulse-warn' : ''}
             />
           {/each}
+          {#if speedo.showNitroLabel}
+            <text
+              x="268"
+              y="56"
+              fill={nosBoost ? '#c084fc' : nosLow ? '#ef4444' : faceIsLight ? '#0f172a' : '#eef4fb'}
+              stroke={faceIsLight ? 'rgba(248,250,252,0.88)' : 'rgba(6,9,16,0.9)'}
+              stroke-width="2.4"
+              stroke-linejoin="round"
+              paint-order="stroke"
+              font-size="7.4"
+              font-weight="800"
+              text-anchor="middle"
+              class="tabular-nums {nosBoost ? 'animate-pulse-warn' : ''}"
+            >
+              {nosBoost ? 'BST' : 'NOS'} {nosPct}%
+            </text>
+          {/if}
         </g>
       {/if}
 

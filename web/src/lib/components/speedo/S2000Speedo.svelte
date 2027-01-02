@@ -93,6 +93,7 @@
     stepSpeedoPhysics,
     syncSpeedoPhysicsTargets,
   } from '$lib/speedoPhysics';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { harnessToneColor, isHarnessCritical } from './speedoUtils';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -743,6 +744,24 @@
         <path d={hoodPath} fill="none" stroke={resolvedGlowColor} stroke-width="6" stroke-opacity="0.16" />
         <path d={hoodPath} fill="none" stroke={resolvedGlowColor} stroke-width="2.8" stroke-opacity="0.42" />
       {/if}
+
+      <!-- Sleek Left-Brow Nitro Arc (exact mirror of Shift Trail on Image 3 position) -->
+      <NitroRimArc
+        cx={CX}
+        cy={CY}
+        r={R_SHIFT}
+        startDeg={START_DEG}
+        endDeg={START_DEG + (4.0 / 9.5) * SPAN_DEG}
+        nitro={vehicle.nitro}
+        active={!compact && vehicle.hasNitro === true}
+        boosting={vehicle.nitroActive === true}
+        glow={speedo.glow}
+        showLabel={speedo.showNitroLabel === true}
+        lightSurface={faceIsLight}
+        strokeWidth={3.1}
+        labelDeg={START_DEG + (2.0 / 9.5) * SPAN_DEG}
+        labelOffset={10}
+      />
 
       <!-- Curved Shift Trail hugging the upper dome brow -->
       {#if !compact && speedo.shiftLight}

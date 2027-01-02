@@ -354,6 +354,8 @@
     "trip_pops_desc": "Pop-up digital LED redondo de 52 mm no pico de velocidade (movível no Editor de Arrasto)",
     "odometer": "Odômetro",
     "odometer_desc": "Leitura da viagem A e quilometragem total do veículo",
+    "show_nitro_label": "Rótulo do Nitro",
+    "show_nitro_label_desc": "Exibir texto NOS e porcentagem ao lado da barra de nitro",
     "part_colors": "Cores do Velocímetro",
     "part_colors_desc": "Deixe uma cor em Auto para usar o acabamento próprio do velocímetro.",
     "pc_needle": "Ponteiro",

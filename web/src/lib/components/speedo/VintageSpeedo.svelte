@@ -40,6 +40,7 @@
     stepSpeedoPhysics,
     syncSpeedoPhysicsTargets,
   } from '$lib/speedoPhysics';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { harnessToneColor, isHarnessCritical } from './speedoUtils';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -623,6 +624,23 @@
     </defs>
 
     <!-- Outer Chrome Bezel & Black Outer Dial -->
+    <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the VDO chrome bezel -->
+    <NitroRimArc
+      cx={CX}
+      cy={CY}
+      r={R_BEZEL_OUT + 5.5}
+      startDeg={165}
+      endDeg={235}
+      nitro={vehicle.nitro}
+      active={!compact && vehicle.hasNitro === true}
+      boosting={vehicle.nitroActive === true}
+      glow={false}
+      showLabel={speedo.showNitroLabel === true}
+      strokeWidth={3.2}
+      labelDeg={200}
+      labelOffset={10}
+    />
+
     <circle cx={CX} cy={CY} r={R_BEZEL_OUT} fill={finishPalette.bezelFill} stroke="#636b76" stroke-width="1.2" />
     <circle cx={CX} cy={CY} r={R_BEZEL_IN} fill={resolvedOuterDial} stroke="#2a2f36" stroke-width="1.2" />
 

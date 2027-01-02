@@ -48,7 +48,6 @@
 
 <script lang="ts">
   import { DEFAULT_SETTINGS, SPEEDO_MODELS_BY_TYPE } from '$lib/defaults';
-  import SpeedoAuxWing from './SpeedoAuxWing.svelte';
   import type {
     ClockMode,
     CompassState,
@@ -138,37 +137,9 @@
     });
   });
 
-  // Models that render NOS natively inside their own LCD/TFT/cowl display
-  const INTEGRATED_NOS_MODELS = new Set<SpeedoModelId>([
-    'moto_lcd',
-    'moto_tft',
-    'moto_matic',
-    'moto_pcx',
-    'ev_dual',
-    'ev_pcx',
-    'ev_sport',
-    'ev_orb',
-    'ev_drive',
-  ]);
-
-  // Smart Auto-Attach Adaptive Curved NOS Arc / Circular Moto Pod (Harness is natively integrated inside car & EV clusters)
-  const showNitroBar = $derived(
-    !compact && vehicle.type !== 'cycle' && vehicle.hasNitro === true
-  );
-  const showExternalNitro = $derived(showNitroBar && !INTEGRATED_NOS_MODELS.has(activeModel));
 </script>
 
 <div class="relative flex items-center justify-end">
-  {#if showExternalNitro}
-    <SpeedoAuxWing
-      model={activeModel}
-      {vehicle}
-      {speedo}
-      {accentColor}
-      showNitro={showExternalNitro}
-    />
-  {/if}
-
   {#if ActiveComp && loadedKey === chunkKey}
     {#if activeModel === 'ev_dual'}
       <ActiveComp {vehicle} {speedo} {clockMode} {accentColor} {crashSeq} {compact} forceEv={true} />

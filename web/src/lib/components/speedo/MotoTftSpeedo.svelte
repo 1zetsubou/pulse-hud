@@ -719,32 +719,34 @@
     <!-- Integrated Superbike OLED TFT NOS Bar (cleanly tucked between 5k/6k ramp & Gear box) -->
     {#if showNos}
       <g transform="translate(222, 118)">
-        <!-- Mini Pressurized NOS Cylinder + Label + % -->
-        <g fill={nosColor} class={nosBoost ? 'animate-pulse-warn' : ''}>
-          <rect x="1.5" y="1" width="4.2" height="1.2" rx="0.4" />
-          <rect x="0.8" y="2.8" width="5.6" height="8.2" rx="1.8" />
-        </g>
-        <text
-          x="10"
-          y="9.6"
-          fill={nosColor}
-          font-size="7.4"
-          font-weight="900"
-          letter-spacing="0.06em"
-        >
-          {nosBoost ? 'BOOST' : 'NOS'}
-        </text>
-        <text
-          x="72"
-          y="9.6"
-          fill={nosLow ? '#ef4444' : primaryInk}
-          font-size="8.2"
-          font-weight="800"
-          text-anchor="end"
-          class="tabular-nums"
-        >
-          {nosPct}%
-        </text>
+        {#if speedo.showNitroLabel}
+          <!-- Mini Pressurized NOS Cylinder + Label + % -->
+          <g fill={nosColor} class={nosBoost ? 'animate-pulse-warn' : ''}>
+            <rect x="1.5" y="1" width="4.2" height="1.2" rx="0.4" />
+            <rect x="0.8" y="2.8" width="5.6" height="8.2" rx="1.8" />
+          </g>
+          <text
+            x="10"
+            y="9.6"
+            fill={nosColor}
+            font-size="7.4"
+            font-weight="900"
+            letter-spacing="0.06em"
+          >
+            {nosBoost ? 'BOOST' : 'NOS'}
+          </text>
+          <text
+            x="72"
+            y="9.6"
+            fill={nosLow ? '#ef4444' : primaryInk}
+            font-size="8.2"
+            font-weight="800"
+            text-anchor="end"
+            class="tabular-nums"
+          >
+            {nosPct}%
+          </text>
+        {/if}
 
         <!-- Framed 8-Segment Slanted Motorsport Bar matching Coolant & Ramp style -->
         <rect

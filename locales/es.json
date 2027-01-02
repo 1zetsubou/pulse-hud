@@ -354,6 +354,8 @@
     "trip_pops_desc": "Indicador digital LED redondo de 52 mm al alcanzar velocidad pico (movible en el Editor de arrastre)",
     "odometer": "Odómetro",
     "odometer_desc": "Lectura de viaje A y kilometraje total del vehículo",
+    "show_nitro_label": "Etiqueta de Nitro",
+    "show_nitro_label_desc": "Mostrar texto NOS y porcentaje junto al indicador de nitro",
     "part_colors": "Colores del velocímetro",
     "part_colors_desc": "Deja un color en Auto para usar el acabado propio del velocímetro.",
     "pc_needle": "Aguja",

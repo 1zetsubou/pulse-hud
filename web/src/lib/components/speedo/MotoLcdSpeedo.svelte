@@ -802,27 +802,29 @@
           class={nosBoost ? 'animate-pulse-warn' : ''}
         />
 
-        <text
-          x="261"
-          y="169"
-          fill={nosColor}
-          font-size="7.2"
-          font-weight="900"
-          letter-spacing="0.06em"
-        >
-          {nosBoost ? 'BOOST' : 'NOS'}
-        </text>
-        <text
-          x="315"
-          y="169"
-          fill={nosLow ? '#ef4444' : primaryInk}
-          font-size="7.4"
-          font-weight="800"
-          text-anchor="end"
-          class="tabular-nums"
-        >
-          {nosPct}%
-        </text>
+        {#if speedo.showNitroLabel}
+          <text
+            x="261"
+            y="169"
+            fill={nosColor}
+            font-size="7.2"
+            font-weight="900"
+            letter-spacing="0.06em"
+          >
+            {nosBoost ? 'BOOST' : 'NOS'}
+          </text>
+          <text
+            x="315"
+            y="169"
+            fill={nosLow ? '#ef4444' : primaryInk}
+            font-size="7.4"
+            font-weight="800"
+            text-anchor="end"
+            class="tabular-nums"
+          >
+            {nosPct}%
+          </text>
+        {/if}
       </g>
     {/if}
 

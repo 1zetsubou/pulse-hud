@@ -354,6 +354,8 @@
     "trip_pops_desc": "Pop-up gauge bulat full-LED khusus kecepatan saat rekor kecepatan (bisa digeser di Mode Geser)",
     "odometer": "Odometer",
     "odometer_desc": "Trip A dan total jarak tempuh kendaraan",
+    "show_nitro_label": "Label Nitro",
+    "show_nitro_label_desc": "Tampilkan teks NOS & angka persen di samping bar nitro",
     "part_colors": "Warna Bagian Speedometer",
     "part_colors_desc": "Biarkan pada Auto untuk mengikuti tema bawaan finish speedometer.",
     "pc_needle": "Jarum",

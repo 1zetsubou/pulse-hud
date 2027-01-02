@@ -5,6 +5,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import PulseIcon from '$lib/components/icons/PulseIcon.svelte';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { DEFAULT_SETTINGS, SPEEDO_FONT_CSS, clamp } from '$lib/defaults';
   import type { SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -316,6 +317,10 @@
       tint: anchored ? rgbRgba(primaryRgb, isLightFace ? 0.14 : 0.13) : 'transparent',
     },
   ]);
+
+  const minNosPct = $derived(Math.round(clamp(vehicle.nitro ?? 0, 0, 100)));
+  const minNosBoost = $derived(vehicle.nitroActive === true && minNosPct > 0);
+  const minNosColor = $derived(minNosBoost ? '#c084fc' : minNosPct > 0 && minNosPct <= 20 ? '#ef4444' : '#38bdf8');
 </script>
 
 <div
@@ -347,6 +352,25 @@
             <stop offset="100%" stop-color={rgbRgba(primaryRgb, 0)} />
           </radialGradient>
         </defs>
+
+        <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the marine rotary bezel -->
+        <NitroRimArc
+          cx={CX}
+          cy={CY}
+          r={105.5}
+          startDeg={165}
+          endDeg={235}
+          nitro={vehicle.nitro}
+          active={!compact && vehicle.hasNitro === true}
+          boosting={vehicle.nitroActive === true}
+          glow={speedo.glow}
+          showLabel={speedo.showNitroLabel === true}
+          lightSurface={isLightFace}
+          strokeWidth={3.0}
+          labelDeg={200}
+          labelOffset={8.5}
+          labelFontSize={7.8}
+        />
 
         <!-- Sculptural CNC Anodized Rotary Knob Outer Ring -->
         <circle cx={CX} cy={CY} r="100.5" fill="url(#{uid}-bezel)" />
@@ -541,6 +565,27 @@
   {:else}
     <!-- 2. MARINE MINIMAL: Refined horizontal 2-row silhouette preserving the original layout -->
     <div class="inline-flex w-max flex-col items-stretch gap-1.5 whitespace-nowrap">
+      {#if !compact && vehicle.hasNitro === true}
+        <div class="flex items-center gap-1.5 px-1">
+          <div
+            class="h-[3px] w-[112px] overflow-hidden rounded-full"
+            style="background: {isLightFace ? 'rgba(15, 27, 43, 0.16)' : 'rgba(255, 255, 255, 0.10)'};"
+          >
+            <div
+              class="h-full rounded-full transition-[width] duration-150 {minNosBoost ? 'animate-pulse-warn' : ''}"
+              style="width: {minNosPct}%; background: {minNosColor};"
+            ></div>
+          </div>
+          {#if speedo.showNitroLabel}
+            <span
+              class="font-sans text-[8.5px] font-extrabold tabular-nums leading-none {minNosBoost ? 'animate-pulse-warn' : ''}"
+              style="color: {minNosColor};"
+            >
+              {minNosBoost ? 'BST' : 'NOS'} {minNosPct}%
+            </span>
+          {/if}
+        </div>
+      {/if}
       <div class="flex items-stretch gap-1.5">
         <!-- Refined Fuel & Engine Horizontal Bars with crisp live % readouts -->
         <div

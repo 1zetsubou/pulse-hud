@@ -786,6 +786,24 @@
             class={seg.idx < nosLit && nosBoost ? 'animate-pulse-warn' : ''}
           />
         {/each}
+        {#if speedo.showNitroLabel}
+          <text
+            x="24"
+            y="112"
+            fill={nosBoost ? '#c084fc' : nosLow ? '#ef4444' : '#eef4fb'}
+            stroke="rgba(6,9,16,0.9)"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+            paint-order="stroke"
+            font-size="7.8"
+            font-weight="800"
+            text-anchor="end"
+            dominant-baseline="central"
+            class="tabular-nums {nosBoost ? 'animate-pulse-warn' : ''}"
+          >
+            {nosBoost ? 'BST' : 'NOS'} {nosPct}%
+          </text>
+        {/if}
       </g>
     {/if}
     <!-- Right Smoked Wing (Mirrored) -->

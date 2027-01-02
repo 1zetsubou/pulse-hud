@@ -151,6 +151,7 @@ export interface SpeedoConfig {
   crashPulse: boolean;
   tripPops: boolean;
   odometer: boolean;
+  showNitroLabel?: boolean;
   colors: SpeedoColorsConfig;
 }
 

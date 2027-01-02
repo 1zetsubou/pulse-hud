@@ -155,6 +155,7 @@
     splitClockParts,
     weatherIconSpec,
   } from './speedoUtils';
+  import NitroRimArc from './NitroRimArc.svelte';
   import type { ClockMode, SpeedoConfig, VehicleState } from '$lib/types';
 
   interface Props {
@@ -485,6 +486,23 @@
     </defs>
 
     <!-- ==================== 3-TIER SCULPTED TRIUMPH HOUSING & BRIGHT BRUSHED SILVER SHOULDER ==================== -->
+    <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the Triumph analog dial shell -->
+    <NitroRimArc
+      cx={CX}
+      cy={CY}
+      r={108.5}
+      startDeg={165}
+      endDeg={235}
+      nitro={vehicle.nitro}
+      active={!compact && vehicle.hasNitro === true}
+      boosting={vehicle.nitroActive === true}
+      glow={speedo.glow}
+      showLabel={speedo.showNitroLabel === true}
+      strokeWidth={3.1}
+      labelDeg={200}
+      labelOffset={9}
+    />
+
     <!-- Outer Matte Black Housing Shell -->
     <path
       d="M 102 9 A 103 103 0 1 0 198 156 L 236 154 Q 246 154 252 150 L 316 146 Q 336 144 338 124 L 341 58 Q 341 37 320 35 L 274 28 Q 226 20 184 22 Q 152 9 102 9 Z"

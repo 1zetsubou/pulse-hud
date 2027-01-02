@@ -2859,6 +2859,7 @@
                   })}
                   {#if hudStore.vehicle.hasNitro}
                     {@render chipToggle('Boost', hudStore.vehicle.nitroActive === true, 'cyan', () => (hudStore.vehicle.nitroActive = !hudStore.vehicle.nitroActive))}
+                    {@render chipToggle('NOS %', settingsStore.draft.speedo.showNitroLabel === true, 'cyan', () => (settingsStore.draft.speedo.showNitroLabel = !settingsStore.draft.speedo.showNitroLabel))}
                   {/if}
                   {@render chipToggle('Car Menu', hudStore.vehicleControlsOpen, 'ok', () => {
                     if (hudStore.mode !== 'normal') setMode('normal');
@@ -2877,6 +2878,7 @@
                   })}
                   {#if hudStore.vehicle.hasNitro}
                     {@render chipToggle('Boost', hudStore.vehicle.nitroActive === true, 'cyan', () => (hudStore.vehicle.nitroActive = !hudStore.vehicle.nitroActive))}
+                    {@render chipToggle('NOS %', settingsStore.draft.speedo.showNitroLabel === true, 'cyan', () => (settingsStore.draft.speedo.showNitroLabel = !settingsStore.draft.speedo.showNitroLabel))}
                   {/if}
                   {@render chipToggle('Car Menu', hudStore.vehicleControlsOpen, 'ok', () => {
                     if (hudStore.mode !== 'normal') setMode('normal');
@@ -2927,6 +2929,7 @@
                   })}
                   {#if hudStore.vehicle.hasNitro}
                     {@render chipToggle('Boost', hudStore.vehicle.nitroActive === true, 'cyan', () => (hudStore.vehicle.nitroActive = !hudStore.vehicle.nitroActive))}
+                    {@render chipToggle('NOS %', settingsStore.draft.speedo.showNitroLabel === true, 'cyan', () => (settingsStore.draft.speedo.showNitroLabel = !settingsStore.draft.speedo.showNitroLabel))}
                   {/if}
                   {@render chipToggle('Car Menu', hudStore.vehicleControlsOpen, 'ok', () => {
                     if (hudStore.mode !== 'normal') setMode('normal');

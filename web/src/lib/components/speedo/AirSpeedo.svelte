@@ -5,6 +5,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import PulseIcon from '$lib/components/icons/PulseIcon.svelte';
+  import NitroRimArc from './NitroRimArc.svelte';
   import { DEFAULT_SETTINGS, SPEEDO_FONT_CSS, clamp } from '$lib/defaults';
   import type { SpeedoConfig, VehicleState } from '$lib/types';
 
@@ -411,6 +412,10 @@
       tint: stallWarn ? 'rgba(255, 77, 94, 0.20)' : 'transparent',
     },
   ]);
+
+  const airNosPct = $derived(Math.round(clamp(vehicle.nitro ?? 0, 0, 100)));
+  const airNosBoost = $derived(vehicle.nitroActive === true && airNosPct > 0);
+  const airNosColor = $derived(airNosBoost ? '#c084fc' : airNosPct > 0 && airNosPct <= 20 ? '#ef4444' : '#38bdf8');
 </script>
 
 <div
@@ -460,6 +465,25 @@
             <circle cx={CX} cy={CY} r="92.2" />
           </clipPath>
         </defs>
+
+        <!-- Sleek Upper-Left Outer-Rim Nitro Arc hugging the aviation rotary bezel -->
+        <NitroRimArc
+          cx={CX}
+          cy={CY}
+          r={109.5}
+          startDeg={165}
+          endDeg={235}
+          nitro={vehicle.nitro}
+          active={!compact && vehicle.hasNitro === true}
+          boosting={vehicle.nitroActive === true}
+          glow={speedo.glow}
+          showLabel={speedo.showNitroLabel === true}
+          lightSurface={isLightFace}
+          strokeWidth={3.0}
+          labelDeg={200}
+          labelOffset={8.5}
+          labelFontSize={7.8}
+        />
 
         <!-- Sculptural CNC Anodized Rotary Knob Outer Ring -->
         <circle cx={CX} cy={CY} r="104.5" fill="url(#{uid}-bezel)" />
@@ -747,6 +771,27 @@
   {:else}
     <!-- 2. REFINED DIGITAL EFIS GLASS COCKPIT (Each card features its own synced live animated background — zero blur, zero shadow) -->
     <div class="inline-flex w-max flex-col items-stretch gap-1.5 whitespace-nowrap">
+      {#if !compact && vehicle.hasNitro === true}
+        <div class="flex items-center gap-1.5 px-1">
+          <div
+            class="h-[3px] w-[124px] overflow-hidden rounded-full"
+            style="background: {isLightFace ? 'rgba(15, 27, 43, 0.16)' : 'rgba(255, 255, 255, 0.10)'};"
+          >
+            <div
+              class="h-full rounded-full transition-[width] duration-150 {airNosBoost ? 'animate-pulse-warn' : ''}"
+              style="width: {airNosPct}%; background: {airNosColor};"
+            ></div>
+          </div>
+          {#if speedo.showNitroLabel}
+            <span
+              class="font-sans text-[8.5px] font-extrabold tabular-nums leading-none {airNosBoost ? 'animate-pulse-warn' : ''}"
+              style="color: {airNosColor};"
+            >
+              {airNosBoost ? 'BST' : 'NOS'} {airNosPct}%
+            </span>
+          {/if}
+        </div>
+      {/if}
       <div class="flex items-stretch gap-1.5">
         <!-- Attitude Horizon Card (Clean PFD + subtle V/S directional ambient glow) -->
         <div

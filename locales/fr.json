@@ -354,6 +354,8 @@
     "trip_pops_desc": "Pod numérique rond 52 mm full-LED affichant la vitesse de pointe (déplaçable dans l'éditeur)",
     "odometer": "Odomètre",
     "odometer_desc": "Affichage du trajet A et du kilométrage total du véhicule",
+    "show_nitro_label": "Libellé Nitro",
+    "show_nitro_label_desc": "Afficher le texte NOS et le pourcentage à côté de la jauge nitro",
     "part_colors": "Couleurs du compteur",
     "part_colors_desc": "Laissez une couleur sur Auto pour conserver la finition native du compteur.",
     "pc_needle": "Aiguille",

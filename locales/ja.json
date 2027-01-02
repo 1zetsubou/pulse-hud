@@ -354,6 +354,8 @@
     "trip_pops_desc": "最高速更新時に52mm丸型フル LED デジタル速度計をポップアップ表示（エディタで移動可能）",
     "odometer": "オドメーター",
     "odometer_desc": "トリップAおよび車両総走行距離を表示します",
+    "show_nitro_label": "ニトロラベル",
+    "show_nitro_label_desc": "ニトロゲージの横にNOS表記とパーセントを表示",
     "part_colors": "メーター配色",
     "part_colors_desc": "「自動」のままにすると、各メーター質感固有のカラーが適用されます。",
     "pc_needle": "指針",
