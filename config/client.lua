@@ -328,4 +328,33 @@ Config.Fuel = {
     customSetter = nil,
 }
 
+-- Universal Engine Telemetry Bridge (Coolant Temp °C, Oil Temp °C, Oil Pressure ×100kPa).
+-- Feeds all 9 clusters with thermal/oil gauges (LFA, S2000, Miata, EV Sport, Moto clusters)
+-- while falling back seamlessly to built-in thermal physics when no mechanic script is active.
+-- provider = 'auto' (recommended) | 'custom' | 'native' | '<exact resource name>'
+Config.VehicleTelemetry = {
+    provider = 'auto',
+    -- Auto-detection priority order for compatible paid & free mechanic / servicing scripts.
+    priority = {
+        'jg-mechanic',
+        't1ger_mechanic',
+        'jim-mechanic',
+        'qbx_mechanicjob',
+        'qb-mechanicjob',
+    },
+    -- Read GTA native oil volume ratio (GetVehicleOilLevel / fOilVolume) for failure scripts
+    -- such as RealisticVehicleFailure or framework damage handlers that mutate SetVehicleOilLevel.
+    useNativeOilLevel = true,
+    -- Distance (km) treated as 0% fluid life for mileage-based servicing scripts (e.g. t1ger_mechanic).
+    serviceLifespanKm = {
+        oil = 500.0,
+        coolant = 800.0,
+    },
+    -- Optional custom adapter (active in both provider = 'custom' and provider = 'auto').
+    -- Return partial or full table:
+    -- { coolantTemp?: number, oilTemp?: number, oilPressure?: number, coolantHealth?: number, oilHealth?: number }
+    ---@type fun(vehicle: integer, plate: string?): table?
+    customGetter = nil,
+}
+
 -- Note: Config.Defaults lives in config/shared.lua so both client KVP and server global presets share one source of truth.

@@ -868,6 +868,23 @@ exports('GetFuelProvider', function()
     return PulseFuel.ResolveProvider()
 end)
 
+exports('SetVehicleTelemetry', function(data, ttlMs)
+    return PulseTelemetry.SetOverride(data, ttlMs, GetInvokingResource())
+end)
+
+exports('ClearVehicleTelemetry', function()
+    PulseTelemetry.ClearOverride()
+    return true
+end)
+
+exports('GetVehicleTelemetry', function()
+    return PulseTelemetry.GetSnapshot()
+end)
+
+exports('GetTelemetryProvider', function()
+    return PulseTelemetry.ResolveProvider()
+end)
+
 exports('GetDriveMode', function()
     return PulseVehicle.GetDriveMode()
 end)

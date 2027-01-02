@@ -206,12 +206,25 @@ Also supports `LocalPlayer.state:set('hideHud', true/false, false)` and client e
 <summary><strong>⛽ Fuel, Odometer & Vehicle Controls (Client & Server)</strong></summary>
 
 ```lua
--- Client: Fuel & Odometer
+-- Client: Fuel, Engine Telemetry & Odometer
 local fuel     = exports['pulse-hud']:GetFuel(vehicle)
 local provider = exports['pulse-hud']:GetFuelProvider()
 local km       = exports['pulse-hud']:GetMileage()
 local entKm    = exports['pulse-hud']:GetMileageByEntity(vehicle)
 local plateKm  = exports['pulse-hud']:GetMileageByPlate('ABC 123')
+
+-- Engine Telemetry (Coolant °C, Oil °C, Oil Pressure ×100kPa) — optional override for mechanic/ECU scripts
+-- Accepts partial or full values, plus optional ttlMs; auto-clears on vehicle exit or resource stop.
+exports['pulse-hud']:SetVehicleTelemetry({
+    coolantTemp   = 118.5, -- 40..130 °C (optional)
+    oilTemp       = 142.0, -- 40..160 °C (optional)
+    oilPressure   = 1.1,   -- 0..8 ×100kPa (optional)
+    coolantHealth = 25,    -- 0..100 % radiator/coolant life (optional, feeds thermal physics)
+    oilHealth     = 18,    -- 0..100 % oil life (optional, feeds pressure/heat physics)
+}, 5000) -- optional TTL in ms
+exports['pulse-hud']:ClearVehicleTelemetry()
+local telemetry    = exports['pulse-hud']:GetVehicleTelemetry() -- { coolantTemp, oilTemp, oilPressure, coolantHealth, oilHealth, provider }
+local teleProvider = exports['pulse-hud']:GetTelemetryProvider()
 
 -- Client: Seatbelt, Cruise, Drive Mode, Y-Shift & Vehicle Controls
 exports['pulse-hud']:ToggleSeatbelt()
@@ -271,6 +284,7 @@ exports['pulse-hud']:RemoveCustomStatus('bleeding')
 ## 🔗 Bridges & Integrations
 
 - **Universal Fuel Bridge (`Config.Fuel.provider = 'auto'`)**: Auto-detects `ox_fuel`, `Renewed-Fuel`, `rcore_fuel`, `ti_fuel`, `lc_fuel`, `LegacyFuel`, `ps-fuel`, `lj-fuel`, `cdn-fuel`, `ND_Fuel`, `cc-fuel`, `hyon_gas_station`, `frfuel`, `BigDaddy-Fuel`, `qs-fuelstations`, `jg-fuel`, `okokGasStation`, `ak47_fuel`, `cd_fuel`, `dusa_fuel`, `x-fuel`, `codem-xfuel`/`v2`, `myFuel`, `lyre_fuel`, native fallback, or custom adapters (`customGetter`/`customSetter`).
+- **Universal Engine Telemetry Bridge (`Config.VehicleTelemetry.provider = 'auto'`)**: Auto-detects `jg-mechanic` (`servicingData`), `t1ger_mechanic` (`GetCorePartHealth` / `GetServicePartMileage`), `jim-mechanic`, `qbx_mechanicjob` / `qb-mechanicjob`, plus GTA native `GetVehicleOilLevel` (`RealisticVehicleFailure`) and Entity Statebags (`coolantTemp`, `oilTemp`, `oilPressure`, `coolantHealth` / `radiatorHealth`, `oilHealth`, `engineTelemetry`) — with `SetVehicleTelemetry` / `ClearVehicleTelemetry` / `GetVehicleTelemetry` client exports, `customGetter` hook, and seamless built-in thermal fallback at `0.00ms` idle.
 - **Voice, Radio & Phone Call Bridge**: Native support for `pma-voice` (+ optional `0.00ms` idle **3D Voice Range Ring**), `sd-phone` *(with speakerphone bystander filter)*, `lb-phone` *(with in-call mute sync)*, `qs-smartphone` / `qs-smartphone-pro`, and universal `callChannel` fallback.
 - **Seatbelt, Harness & Nitrous Auto-Sync**: Auto-defers to `qbx_seatbelt` / `esx_seatbelt` / `seatbelt` / `zyke_seatbelt` if running, auto-detects `harness` statebags, and supports `nitro`/`nitrous`/`nos` statebags + `hud:client:UpdateNitrous`.
 

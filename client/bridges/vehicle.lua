@@ -948,6 +948,10 @@ local function cacheVehicleStatic(veh)
     nextFuelPollAt = GetGameTimer() + (Config.Ticks.fuelMs or 600)
     nextSlowPollAt = 0
 
+    if PulseTelemetry and PulseTelemetry.OnVehicleChanged then
+        PulseTelemetry.OnVehicleChanged(veh)
+    end
+
     if PulseNui and PulseNui.SendFuel then
         PulseNui.SendFuel(true, cachedShowFuel, PulseUtils.Round(preciseFuel), cachedIsElectric, provider, true)
     end
@@ -1010,6 +1014,9 @@ local function sampleVehicle(veh, forceSlow)
     if forceSlow or now >= nextSlowPollAt then
         cachedEngHealth = math.max(0.0, math.min(1000.0, GetVehicleEngineHealth(veh)))
         cachedRawTemp = GetVehicleEngineTemperature(veh)
+        if vType ~= 'cycle' and PulseTelemetry and PulseTelemetry.PollExternal then
+            PulseTelemetry.PollExternal(veh, activePlate or getCleanPlate(veh), isElectric, cachedEngHealth)
+        end
         cachedWeather = resolveWeather()
         cachedHour = GetClockHours()
         cachedMinute = GetClockMinutes()
@@ -1191,13 +1198,7 @@ local function sampleVehicle(veh, forceSlow)
             end
         end
     end
-    local rawTemp = cachedRawTemp
-    local coolant = engineOn and math.max(40.0, math.min(130.0, rawTemp > 0 and rawTemp or 86.0)) or 42.0
-    if engHealth < 350.0 and engineOn then
-        coolant = math.min(130.0, coolant + (350.0 - engHealth) * 0.1)
-    end
-    local oilTemp = engineOn and math.max(40.0, math.min(160.0, coolant + 6.0 + rpm * 22.0)) or 40.0
-    local oilPressure = engineOn and math.max(0.8, math.min(8.0, (1.6 + rpm * 5.2) * (0.45 + 0.55 * (engHealth / 1000.0)))) or 0.0
+    local coolant, oilTemp, oilPressure = PulseTelemetry.Compute(engineOn, cachedRawTemp, engHealth, rpm, isElectric)
 
     -- Integrate trip & persistent vehicle odometer distance (ground-wheels check for road vehicles)
     local pos = GetEntityCoords(veh)
@@ -1780,6 +1781,9 @@ function PulseVehicle.OnVehicleChanged(vehicle)
         if appliedPerfVeh ~= 0 then
             clearPerformanceModifier(appliedPerfVeh)
         end
+        if PulseTelemetry and PulseTelemetry.OnVehicleChanged then
+            PulseTelemetry.OnVehicleChanged(0)
+        end
         activeVeh = 0
         activeNetId = 0
         cachedVeh = 0
@@ -1837,6 +1841,9 @@ function PulseVehicle.Stop()
     end
     if appliedPerfVeh ~= 0 then
         clearPerformanceModifier(appliedPerfVeh)
+    end
+    if PulseTelemetry and PulseTelemetry.OnVehicleChanged then
+        PulseTelemetry.OnVehicleChanged(0)
     end
     activeVeh = 0
     activeNetId = 0
