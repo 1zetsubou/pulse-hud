@@ -5,7 +5,7 @@ use_experimental_fxv2_oal "yes"
 
 name "pulse-hud"
 description "Universal Multi-Framework FiveM HUD (Qbox / QBCore / ESX / Standalone) with 10 languages, moveable layout editor, 23 speedometers, calibrated minimap, interactive vehicle control menu, and universal fuel, engine telemetry & voice/phone bridges"
-version "1.0.0"
+version "1.0.1"
 author "pulse-hud"
 
 ox_lib "locale"
