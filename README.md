@@ -253,6 +253,132 @@ local srvPlateKm = exports['pulse-hud']:GetMileageByPlate('ABC 123')
 </details>
 
 <details>
+<summary><strong>🌡️ Engine Telemetry Setup Guide — Coolant, Oil Temp &amp; Oil Pressure (Step-by-Step)</strong></summary>
+
+Powers the **Coolant Temp (`40–130°C`)**, **Oil Temp (`40–160°C`)**, and **Oil Pressure (`0–8 ×100kPa`)** gauges & warning lights across 9 speedometers (`LFA`, `S2000`, `Miata`, `EV Sport`, and Moto clusters).
+
+#### ✅ Step 0 — Check If You Even Need To Do Anything
+You do **NOT** need to edit any code if:
+- Your server has **no mechanic/wear script** *(uses built-in realistic thermal simulation automatically)*, **OR**
+- You already use **`jg-mechanic`**, **`t1ger_mechanic`**, **`jim-mechanic`**, **`qbx_mechanicjob`**, **`qb-mechanicjob`**, or **`RealisticVehicleFailure`** *(auto-detected out of the box with `Config.VehicleTelemetry.provider = 'auto'`)*.
+
+If you use another **paid/escrow** mechanic script (e.g. `codem-mechanic`, `vms_tuning`, `0r-mechanic`, `rcore_tuning`, `qs-mechanic`) or a **custom overheat/ECU script**, pick **one** of the 3 easy methods below:
+
+---
+
+#### 🟢 Method A — Easiest: Connect Inside `pulse-hud/config/client.lua` *(No Need to Edit Your Mechanic Script)*
+Best for **escrowed/paid scripts** where you cannot edit the mechanic script's files.
+
+1. Open **`pulse-hud/config/client.lua`** and scroll to **`Config.VehicleTelemetry`**.
+2. Replace `customGetter = nil` with one of the examples below (you only need to return the fields your script actually has — missing fields stay automatic):
+
+```lua
+-- Example 1: Reading part health (0-100%) from another mechanic script's export
+Config.VehicleTelemetry.customGetter = function(vehicle, plate)
+    -- Replace 'my-mechanic' & export names with the ones from your mechanic script's docs
+    local oilPct      = exports['my-mechanic']:GetOilHealth(plate)      -- 0..100
+    local radiatorPct = exports['my-mechanic']:GetRadiatorHealth(plate) -- 0..100
+    return {
+        oilHealth     = oilPct,      -- low oil -> drops oil pressure & raises oil temp automatically
+        coolantHealth = radiatorPct, -- low radiator -> raises coolant temp into red zone automatically
+    }
+end
+```
+
+```lua
+-- Example 2: Reading values from a vehicle Statebag set by your mechanic / ECU script
+Config.VehicleTelemetry.customGetter = function(vehicle, plate)
+    local st = Entity(vehicle).state
+    return {
+        coolantTemp = st.myScriptCoolant,  -- exact °C (40..130)
+        oilTemp     = st.myScriptOilTemp,  -- exact °C (40..160)
+        oilPressure = st.myScriptOilPress, -- exact ×100kPa (0..8)
+    }
+end
+```
+
+3. Save the file and run `restart pulse-hud` in your server console.
+
+---
+
+#### 🔵 Method B — Push From Your Own Mechanic / Overheat Script *(Client Export)*
+Best if your mechanic, damage, or ECU script has an editable client file (e.g. `client/main.lua`).
+
+1. Find the loop or event in your script where vehicle heat, oil, or radiator damage is updated.
+2. Paste this block right there (the `GetResourceState` check ensures your script never errors if `pulse-hud` is restarted):
+
+```lua
+if GetResourceState('pulse-hud') == 'started' then
+    -- Option 1: Send exact gauge numbers (only include the ones you have)
+    exports['pulse-hud']:SetVehicleTelemetry({
+        coolantTemp = 118.0, -- 40..130 °C
+        oilTemp     = 140.0, -- 40..160 °C
+        oilPressure = 1.1,   -- 0..8 ×100kPa (< 1.3 turns on the low-oil warning light)
+    }, 3000) -- optional TTL (ms): auto-returns to normal if your script stops updating for 3s
+
+    -- Option 2: Or just send part health (0..100%) and let pulse-hud calculate realistic physics!
+    -- exports['pulse-hud']:SetVehicleTelemetry({
+    --     coolantHealth = 20, -- 0..100 %
+    --     oilHealth     = 15, -- 0..100 %
+    -- }, 3000)
+end
+```
+
+3. *(Optional)* When a mechanic repairs the vehicle, immediately clear any override:
+```lua
+if GetResourceState('pulse-hud') == 'started' then
+    exports['pulse-hud']:ClearVehicleTelemetry()
+end
+```
+*(Overrides also auto-clear whenever the player exits/switches vehicles or if your script stops.)*
+
+---
+
+#### 🟣 Method C — Sync to Both Driver & Passengers *(1-Line Entity Statebag — Client or Server)*
+If your script runs **server-side** or you want **passengers** to see the exact same gauge readings via OneSync, just set a statebag on the vehicle entity — no export call needed:
+
+```lua
+-- Set individual keys (either client-side or server-side):
+Entity(vehicle).state:set('coolantTemp', 118.0, true)   -- 40..130 °C
+Entity(vehicle).state:set('oilTemp', 142.0, true)       -- 40..160 °C
+Entity(vehicle).state:set('oilPressure', 1.1, true)     -- 0..8 ×100kPa
+
+-- Or set part wear % (0..100):
+Entity(vehicle).state:set('coolantHealth', 25, true)    -- or 'radiatorHealth'
+Entity(vehicle).state:set('oilHealth', 18, true)
+
+-- Or send multiple fields at once in one table:
+Entity(vehicle).state:set('engineTelemetry', {
+    coolantTemp = 118.0,
+    oilTemp     = 142.0,
+    oilPressure = 1.1,
+}, true)
+
+-- Reset back to automatic simulation (e.g. after mechanic repair):
+Entity(vehicle).state:set('engineTelemetry', nil, true)
+```
+
+---
+
+#### 📋 Field Cheat-Sheet & Gauge Behavior
+
+| Field | Range | Unit | Effect on Speedometer |
+|---|---|---|---|
+| `coolantTemp` | `40` – `130` | `°C` | Directly moves Coolant gauge (`≥ 110°C` enters red overheat zone) |
+| `oilTemp` | `40` – `160` | `°C` | Directly moves Oil Temp gauge (`≥ 135°C` triggers red warning glow) |
+| `oilPressure` | `0` – `8` | `×100kPa` | Directly moves Oil Pressure gauge (`< 1.3` while running turns on Oil Warning light) |
+| `coolantHealth` | `0` – `100` | `%` | `< 95%` gradually heats up Coolant Temp into red zone (stronger at high RPM) |
+| `oilHealth` | `0` – `100` | `%` | `< 95%` gradually drops Oil Pressure & raises Oil Temp into warning zones |
+
+#### 🔍 Quick 5-Second Test In-Game
+Sit in any car and run this client command (e.g. via `runcode` or a quick test command) to inspect which provider is active and confirm your values are arriving:
+```lua
+print(json.encode(exports['pulse-hud']:GetVehicleTelemetry(), { indent = true }))
+```
+
+</details>
+
+<details>
 <summary><strong>🧬 Player Info, Weapon & Dynamic Custom Status API (Client)</strong></summary>
 
 Custom statuses automatically inherit **all 15 HUD indicator styles**!
