@@ -253,24 +253,37 @@ local srvPlateKm = exports['pulse-hud']:GetMileageByPlate('ABC 123')
 </details>
 
 <details>
-<summary><strong>🌡️ Engine Telemetry Setup Guide — Coolant, Oil Temp &amp; Oil Pressure (Step-by-Step)</strong></summary>
+<summary><strong>🌡️ Engine Telemetry Setup Guide — Coolant, Oil Temp &amp; Oil Pressure (Beginner-Friendly)</strong></summary>
 
 Powers the **Coolant Temp (`40–130°C`)**, **Oil Temp (`40–160°C`)**, and **Oil Pressure (`0–8 ×100kPa`)** gauges & warning lights across 9 speedometers (`LFA`, `S2000`, `Miata`, `EV Sport`, and Moto clusters).
 
-#### ✅ Step 0 — Check If You Even Need To Do Anything
-You do **NOT** need to edit any code if:
-- Your server has **no mechanic/wear script** *(uses built-in realistic thermal simulation automatically)*, **OR**
-- You already use **`jg-mechanic`**, **`t1ger_mechanic`**, **`jim-mechanic`**, **`qbx_mechanicjob`**, **`qb-mechanicjob`**, or **`RealisticVehicleFailure`** *(auto-detected out of the box with `Config.VehicleTelemetry.provider = 'auto'`)*.
-
-If you use another **paid/escrow** mechanic script (e.g. `codem-mechanic`, `vms_tuning`, `0r-mechanic`, `rcore_tuning`, `qs-mechanic`) or a **custom overheat/ECU script**, pick **one** of the 3 easy methods below:
+> **How it works:** Your mechanic/damage script keeps **all of its own rules** (smoke, stalls, engine damage, repair prices). `pulse-hud` simply acts as the **live dashboard display** reading those values — and any value your script does not provide automatically falls back to `pulse-hud`'s built-in realistic thermal physics.
 
 ---
 
-#### 🟢 Method A — Easiest: Connect Inside `pulse-hud/config/client.lua` *(No Need to Edit Your Mechanic Script)*
-Best for **escrowed/paid scripts** where you cannot edit the mechanic script's files.
+#### ✅ Step 0 — Check If You Even Need To Set Anything Up
+You do **NOT** need to edit a single line of code if:
+- Your server has **no mechanic/wear script** *(built-in thermal physics works out of the box)*, **OR**
+- You already use **`jg-mechanic`**, **`t1ger_mechanic`**, **`jim-mechanic`**, **`qbx_mechanicjob`**, **`qb-mechanicjob`**, **`RealisticVehicleFailure`**, **`bbv-engineheat`**, or any script that modifies GTA's native `SetVehicleEngineTemperature` / `SetVehicleOilLevel` *(all auto-detected automatically when `Config.VehicleTelemetry.provider = 'auto'`)*.
+
+---
+
+#### 🧭 Which Method Should I Use? (Quick Picker)
+
+| Your Mechanic / Custom Script Situation | Best Method |
+|---|---|
+| Paid/escrow script with a getter export or statebag in its docs | **Method A** (`customGetter` in `config/client.lua`) |
+| Script triggers a client event (`TriggerEvent` / `RegisterNetEvent`) | **Method B** (`AddEventHandler` in `config/client.lua`) |
+| Script has an open/editable file (`client/editable.lua`, `config/functions.lua`, `bridge/`) | **Method C** (`SetVehicleTelemetry` export) |
+| Server-side script, or you want **passengers** to see the same gauge too | **Method D** (1-line Entity Statebag) |
+
+---
+
+#### 🟢 Method A — Connect Inside `pulse-hud/config/client.lua` *(Recommended for Paid/Escrow Scripts)*
+You **never** need to touch your mechanic script's files.
 
 1. Open **`pulse-hud/config/client.lua`** and scroll to **`Config.VehicleTelemetry`**.
-2. Replace `customGetter = nil` with one of the examples below (you only need to return the fields your script actually has — missing fields stay automatic):
+2. Replace `customGetter = nil` with the example matching your script (return only the fields your script has — leave the rest `nil` so `pulse-hud` fills them automatically):
 
 ```lua
 -- Example 1: Reading part health (0-100%) from another mechanic script's export
@@ -299,17 +312,78 @@ end
 
 3. Save the file and run `restart pulse-hud` in your server console.
 
+##### 🔄 Converting Different Scales & Units *(If Your Script Uses Different Numbers)*
+Many paid/free scripts use `0–1000`, `0.0–1.0`, Fahrenheit (`°F`), `PSI`, or simple `true/false` overheat flags. Just convert them in 1 line inside `customGetter`:
+
+| Your Script's Format | Convert to `pulse-hud` Format | One-Line Lua Formula |
+|---|---|---|
+| Health on `0 – 1000` scale | `0 – 100` (%) | `val / 10` |
+| Health on `0.0 – 1.0` decimal | `0 – 100` (%) | `val * 100` |
+| Temperature in Fahrenheit (`°F`) | Celsius (`°C`) | `(tempF - 32) * 5 / 9` |
+| Oil pressure in `PSI` | `×100kPa` (`bar`) | `psi * 0.06895` |
+| Oil pressure in raw `kPa` | `×100kPa` (`bar`) | `kpa / 100` |
+| Boolean flag (`isOverheating = true`) | Red-zone coolant temp | `isOverheating and 125.0 or nil` |
+| Boolean flag (`lowOil = true`) | Low-oil warning pressure | `lowOil and 0.8 or nil` |
+
+```lua
+-- Complete conversion example inside pulse-hud/config/client.lua:
+Config.VehicleTelemetry.customGetter = function(vehicle, plate)
+    local st = Entity(vehicle).state
+
+    local oilPct   = st.oilDurability and (st.oilDurability / 10) or nil       -- 0..1000 -> 0..100%
+    local radPct   = st.radiatorFrac  and (st.radiatorFrac * 100) or nil       -- 0.0..1.0 -> 0..100%
+    local coolC    = st.engineTempF   and ((st.engineTempF - 32) * 5 / 9) or nil -- °F -> °C
+    local oilPress = st.oilPsi        and (st.oilPsi * 0.06895) or nil         -- PSI -> ×100kPa
+
+    if st.isOverheating == true then coolC = 125.0 end
+    if st.lowOilWarning == true then oilPress = 0.8 end
+
+    return {
+        coolantTemp   = coolC,
+        oilPressure   = oilPress,
+        coolantHealth = radPct,
+        oilHealth     = oilPct,
+    }
+end
+```
+
 ---
 
-#### 🔵 Method B — Push From Your Own Mechanic / Overheat Script *(Client Export)*
-Best if your mechanic, damage, or ECU script has an editable client file (e.g. `client/main.lua`).
+#### 🟡 Method B — Script Sends a Client Event (`AddEventHandler` — Zero Edits to Mechanic Script)
+If your mechanic or overheat script broadcasts updates via a client event (check its docs or editable file for `TriggerEvent(...)` / `TriggerClientEvent(...)`), simply paste a listener at the **very bottom** of **`pulse-hud/config/client.lua`**:
 
-1. Find the loop or event in your script where vehicle heat, oil, or radiator damage is updated.
-2. Paste this block right there (the `GetResourceState` check ensures your script never errors if `pulse-hud` is restarted):
+```lua
+-- Example 1: Mechanic script broadcasts a table of wear/temperature data
+-- (Use RegisterNetEvent if the event comes from the server via TriggerClientEvent)
+RegisterNetEvent('my-mechanic:client:updateVehicleWear', function(data)
+    if type(data) ~= 'table' then return end
+    exports['pulse-hud']:SetVehicleTelemetry({
+        coolantHealth = data.radiator,    -- 0..100 % (or use coolantTemp = data.temp)
+        oilHealth     = data.oil,         -- 0..100 % (or use oilTemp / oilPressure)
+    }, 5000) -- optional TTL (5s): returns to automatic if updates stop
+end)
+
+-- Example 2: Overheat script only triggers simple on/off events
+AddEventHandler('my-overheat:client:overheatState', function(isOverheating)
+    if isOverheating then
+        exports['pulse-hud']:SetVehicleTelemetry({ coolantTemp = 124.0 })
+    else
+        exports['pulse-hud']:ClearVehicleTelemetry()
+    end
+end)
+```
+
+---
+
+#### 🔵 Method C — Push From Your Mechanic / Overheat Script's Editable File *(Client Export)*
+Most paid scripts include an open client file such as `client/editable.lua`, `editable/client.lua`, `config/functions.lua`, or `bridge/`.
+
+1. Find the loop or hook where your script updates engine temperature, oil wear, or radiator damage (or shows an overheat/low-oil notification).
+2. Paste this block right there (the `GetResourceState` check ensures your script never errors if `pulse-hud` is stopped or restarted):
 
 ```lua
 if GetResourceState('pulse-hud') == 'started' then
-    -- Option 1: Send exact gauge numbers (only include the ones you have)
+    -- Option 1: Send exact gauge numbers (only include the ones your script has)
     exports['pulse-hud']:SetVehicleTelemetry({
         coolantTemp = 118.0, -- 40..130 °C
         oilTemp     = 140.0, -- 40..160 °C
@@ -324,7 +398,7 @@ if GetResourceState('pulse-hud') == 'started' then
 end
 ```
 
-3. *(Optional)* When a mechanic repairs the vehicle, immediately clear any override:
+3. *(Optional)* Inside your script's repair/service function, immediately clear the override:
 ```lua
 if GetResourceState('pulse-hud') == 'started' then
     exports['pulse-hud']:ClearVehicleTelemetry()
@@ -334,11 +408,11 @@ end
 
 ---
 
-#### 🟣 Method C — Sync to Both Driver & Passengers *(1-Line Entity Statebag — Client or Server)*
+#### 🟣 Method D — Sync to Both Driver & Passengers *(1-Line Entity Statebag — Client or Server)*
 If your script runs **server-side** or you want **passengers** to see the exact same gauge readings via OneSync, just set a statebag on the vehicle entity — no export call needed:
 
 ```lua
--- Set individual keys (either client-side or server-side):
+-- Set individual keys (works from either client-side or server-side):
 Entity(vehicle).state:set('coolantTemp', 118.0, true)   -- 40..130 °C
 Entity(vehicle).state:set('oilTemp', 142.0, true)       -- 40..160 °C
 Entity(vehicle).state:set('oilPressure', 1.1, true)     -- 0..8 ×100kPa
@@ -360,6 +434,13 @@ Entity(vehicle).state:set('engineTelemetry', nil, true)
 
 ---
 
+#### 🔒 What If My Paid Script Is 100% Locked Escrow?
+If a paid script has **no** exports, **no** statebags, **no** events, and **no** editable files, FiveM's asset escrow prevents any HUD from reading its encrypted local variables directly. Even then:
+- Whenever that script reduces GTA's native `SetVehicleEngineHealth`, heats `SetVehicleEngineTemperature`, or drains `SetVehicleOilLevel`, **`pulse-hud` still reacts automatically**.
+- To get exact per-part oil/coolant readings, ask that script's author for a single getter export or Entity Statebag key and plug it into **Method A** above.
+
+---
+
 #### 📋 Field Cheat-Sheet & Gauge Behavior
 
 | Field | Range | Unit | Effect on Speedometer |
@@ -371,7 +452,7 @@ Entity(vehicle).state:set('engineTelemetry', nil, true)
 | `oilHealth` | `0` – `100` | `%` | `< 95%` gradually drops Oil Pressure & raises Oil Temp into warning zones |
 
 #### 🔍 Quick 5-Second Test In-Game
-Sit in any car and run this client command (e.g. via `runcode` or a quick test command) to inspect which provider is active and confirm your values are arriving:
+Sit in any vehicle and run this on the client (e.g. via `runcode` or a quick test command) to confirm which `provider` is active and verify your numbers are arriving:
 ```lua
 print(json.encode(exports['pulse-hud']:GetVehicleTelemetry(), { indent = true }))
 ```
