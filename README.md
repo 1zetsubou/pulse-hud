@@ -40,13 +40,13 @@ Built with **Lua 5.4 + `ox_lib`** and **Svelte 5 + TypeScript + Tailwind CSS** �
 | Category | What's Included |
 |---|---|
 | **Status Indicators** | **15 unique styles** (`Squircle`, `Rings`, `Bars`, `Minimal`, `Slim`, `Gauges`, `Hex`, `Pills`, `Icon Fill`, `Numbers`, `Cells`, `Arcs`, `Tiles`, `Dots`, `Inspired`) covering Health, Armor, Hunger, Thirst, Stress, Stamina/Oxygen, Voice/Radio/Phone, Fuel, and **Dynamic Custom Statuses**. |
-| **23 Speedometers (6 Classes)** | Real-world per-class physics (no car gear shifts on bicycles, boats, or aircraft), native integrated **NOS** & **4-point Racing Harness** gauges, dynamically code-split for fast startup. |
+| **23 Speedometers (6 Classes)** | Real-world per-class physics (no car gear shifts on bicycles, boats, or aircraft), sleek rim-hugging **NOS** arc (with optional Nitro Label toggle), **4-point Racing Harness** indicator, and live **Engine Telemetry** gauges (Coolant °C, Oil °C, Oil Pressure) — dynamically code-split for fast startup. |
 | **Interactive Car Control Menu** | Live keep-input tactile dock (`F6` via `ox_lib`) for engine, blinkers, hazards, seatbelt, cruise, headlights, interior light, convertible roof, hood/trunk/doors, windows, seat switching, boat anchor, and aircraft landing gear — fully customizable in Settings Studio. |
 | **Hybrid Vehicle Odometer** | Owned vehicles saved to `player_vehicles` (Qbox/QBCore) or `owned_vehicles` (ESX) via `oxmysql` with optional auto-SQL + bounded Server KVP fallback, replicated statebag, batched saves, and server-side anti-spoof rate limiting. |
 | **Calibrated Minimap & Compass** | Circle, Square, and Rectangle minimap alignment with waypoint edge pin, plus independent draggable **On-Foot Dial** & **In-Vehicle Frosted Compass Bar** (`Tape`, `Minimal`, `Pill`, `Tactical`) with automatic anti-duplication. |
 | **Player Info & Weapon HUD** | **8 color-synced Player Info themes** (`Masonry`, `Stack`, `Card`, `Minimal`, `Banner`, `Skew`, `Bento`, `Split`) with `+/-` floating balance deltas + **7 zero-blur Frost-Ice Weapon HUD themes** & **111 weapon silhouettes**. |
 | **Audio & Critical Vignette** | Authentic MP3 seatbelt buckle (`puttingseatbelt.mp3`), unbuckle (`seatbelt.mp3`), and seamless looping car seatbelt alarm (`carseatbeltalarm.mp3`) with **OneSync cabin audio sync** (co-occupants in the same car hear each other buckle/unbuckle), plus synthesized blinker click, two-tone driving door-ajar alarm, low-fuel chime, aircraft stall tone, and critical screen vignette. |
-| **Settings Studio & Drag Editor** | Moveable drag-and-drop editor with Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), 1px/10px arrow-key nudging, per-widget disable/restore (`eye-off` / `Delete`), automatic anti-duplication, 40+ curated palettes, live **EN \| ID** toggle, per-character KVP persistence, Admin server defaults (`/hudsetglobal`), and Cinematic Mode (`/hudcine`). |
+| **Settings Studio & Drag Editor** | Moveable drag-and-drop editor with Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), 1px/10px arrow-key nudging, per-widget disable/restore (`eye-off` / `Delete`), automatic anti-duplication, 40+ curated palettes, live **10-language** selector (`EN`, `ID`, `ES`, `PT-BR`, `FR`, `DE`, `TR`, `RU`, `ZH`, `JA`) with localized compass cardinals, per-character KVP persistence, Admin server defaults (`/hudsetglobal`), and Cinematic Mode (`/hudcine`). |
 | **Smart Anti-Overlap UI Guard** | Multi-script hide locks (`HideHud`/`ShowHud`) with auto-cleanup on resource stop, plus optional automatic NUI-focus hiding that **never hides during Chat or Notifications**. |
 
 <details>
@@ -118,7 +118,7 @@ ensure pulse-hud
 ```
 
 ### 3. Optional Settings
-- Set default server locale (`en` or `id`) in `server.cfg`:
+- Set default server locale (`en`, `id`, `es`, `pt-br`, `fr`, `de`, `tr`, `ru`, `zh`, or `ja`) in `server.cfg`:
   ```cfg
   setr ox:locale en
   ```
@@ -233,12 +233,16 @@ local buckled = exports['pulse-hud']:IsSeatbeltOn()
 
 exports['pulse-hud']:ToggleCruise()
 exports['pulse-hud']:SetCruise(true, 25.0, false)
-local cruiseOn = exports['pulse-hud']:IsCruiseActive()
+local cruiseOn    = exports['pulse-hud']:IsCruiseActive()
+local cruiseSpeed = exports['pulse-hud']:GetCruiseSpeed() -- m/s
 
-local mode = exports['pulse-hud']:GetDriveMode()
+local mode   = exports['pulse-hud']:GetDriveMode()
 exports['pulse-hud']:SetDriveMode('SPORT', false)
 exports['pulse-hud']:CycleDriveMode()
 exports['pulse-hud']:OpenDriveModeMenu()
+local isCvt  = exports['pulse-hud']:IsCvtVehicle()
+local yShift = exports['pulse-hud']:GetYShift() -- 0..3
+exports['pulse-hud']:SetYShift(2, false)
 exports['pulse-hud']:CycleYShift()
 
 exports['pulse-hud']:ToggleIndicator('hazard') -- 'left' | 'right' | 'hazard'
@@ -482,6 +486,7 @@ exports['pulse-hud']:AddCustomStatus({
 })
 exports['pulse-hud']:UpdateCustomStatus('bleeding', 40) -- number or patch table { value = 40, pulse = false }
 exports['pulse-hud']:RemoveCustomStatus('bleeding')
+local statuses = exports['pulse-hud']:GetCustomStatuses()
 ```
 
 </details>

@@ -4,7 +4,7 @@ lua54 "yes"
 use_experimental_fxv2_oal "yes"
 
 name "pulse-hud"
-description "Universal Multi-Framework FiveM HUD (Qbox / QBCore / ESX / Standalone) with moveable layout editor, 23 speedometers, calibrated minimap, interactive vehicle control menu, and universal fuel & voice/phone bridges"
+description "Universal Multi-Framework FiveM HUD (Qbox / QBCore / ESX / Standalone) with 10 languages, moveable layout editor, 23 speedometers, calibrated minimap, interactive vehicle control menu, and universal fuel, engine telemetry & voice/phone bridges"
 version "1.0.0"
 author "pulse-hud"
 

@@ -882,7 +882,7 @@ exports('GetVehicleTelemetry', function()
 end)
 
 exports('GetTelemetryProvider', function()
-    return PulseTelemetry.ResolveProvider()
+    return PulseTelemetry.GetActiveProvider()
 end)
 
 exports('GetDriveMode', function()

@@ -166,12 +166,17 @@ function PulseTelemetry.OnVehicleChanged(veh)
         cachedMaxOilVolume = 0.0
         initialOilLevel = -1.0
 
-        -- Clear per-vehicle export override when exiting or switching vehicles
-        if overrideData ~= nil and (nextVeh == 0 or (overrideVeh ~= 0 and overrideVeh ~= nextVeh)) then
-            overrideData = nil
-            overrideVeh = 0
-            overrideInvoker = nil
-            overrideExpiresAt = nil
+        -- Clear per-vehicle export override when exiting or switching vehicles;
+        -- if an override was staged on foot (overrideVeh == 0), bind it to the first entered vehicle.
+        if overrideData ~= nil then
+            if nextVeh == 0 or (overrideVeh ~= 0 and overrideVeh ~= nextVeh) then
+                overrideData = nil
+                overrideVeh = 0
+                overrideInvoker = nil
+                overrideExpiresAt = nil
+            elseif overrideVeh == 0 and nextVeh ~= 0 then
+                overrideVeh = nextVeh
+            end
         end
 
         extCache.coolantTemp = nil
@@ -555,14 +560,24 @@ function PulseTelemetry.Compute(engineOn, rawTemp, engHealth, rpm, isElectric)
     return coolant, oilTemp, oilPressure
 end
 
+---@return string
+function PulseTelemetry.GetActiveProvider()
+    local vState = PulseVehicle and PulseVehicle.GetState and PulseVehicle.GetState() or nil
+    if vState and vState.inVehicle == true and extCache.source and extCache.source ~= 'native' then
+        return extCache.source
+    end
+    local cfg = Config.VehicleTelemetry or {}
+    local configured = cfg.provider or 'auto'
+    if type(cfg.customGetter) == 'function' and (configured == 'custom' or configured == 'auto') then
+        return 'custom'
+    end
+    return PulseTelemetry.ResolveProvider()
+end
+
 ---@return table
 function PulseTelemetry.GetSnapshot()
     local vState = PulseVehicle and PulseVehicle.GetState and PulseVehicle.GetState() or nil
     local inVeh = vState ~= nil and vState.inVehicle == true
-    local activeProvider = inVeh and extCache.source or 'native'
-    if activeProvider == 'native' then
-        activeProvider = PulseTelemetry.ResolveProvider()
-    end
     return {
         inVehicle = inVeh,
         coolantTemp = inVeh and vState.coolantTemp or 42.0,
@@ -570,7 +585,7 @@ function PulseTelemetry.GetSnapshot()
         oilPressure = inVeh and vState.oilPressure or 0.0,
         coolantHealth = inVeh and extCache.coolantHealth or nil,
         oilHealth = inVeh and extCache.oilHealth or nil,
-        provider = activeProvider,
+        provider = PulseTelemetry.GetActiveProvider(),
     }
 end
 
