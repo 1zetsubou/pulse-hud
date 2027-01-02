@@ -28,8 +28,10 @@
     SPEEDO_TFT_THEMES,
     SPEEDO_TICKS,
     SPEEDO_VEHICLE_TYPES,
+    SUPPORTED_LOCALES,
     WEAPON_STYLES,
     clamp,
+    getLocaleMeta,
   } from '$lib/defaults';
   import { hudStore } from '$lib/stores/hud.svelte';
   import { settingsStore } from '$lib/stores/settings.svelte';
@@ -48,6 +50,7 @@
     SpeedoColorsConfig,
     SpeedoVehicleType,
     StatusLayout,
+    SupportedLocale,
     VehicleControlsState,
     VehicleMenuConfig,
   } from '$lib/types';
@@ -239,12 +242,16 @@
   let palettePage = $state(0);
   const PALETTES_PER_PAGE = 10;
   let styleMenuOpen = $state(false);
+  let langMenuOpen = $state(false);
+  let visualLangMenuOpen = $state(false);
   let sidebarExpanded = $state(savedSidebarExpanded);
   let wide = $state(savedWide);
   let trafficHover = $state(false);
 
   let modalEl: HTMLDivElement | undefined = $state();
   let styleDropdownEl: HTMLDivElement | undefined = $state();
+  let langDropdownEl: HTMLDivElement | undefined = $state();
+  let visualLangDropdownEl: HTMLDivElement | undefined = $state();
   let posX = $state(savedPos?.x ?? 0);
   let posY = $state(savedPos?.y ?? 0);
   let dragging = $state(false);
@@ -557,6 +564,8 @@
     activeTab = id;
     savedTab = id;
     styleMenuOpen = false;
+    langMenuOpen = false;
+    visualLangMenuOpen = false;
   }
 
   function selectIndicator(id: IndicatorId) {
@@ -573,7 +582,11 @@
     styleMenuOpen = false;
   }
 
-  async function switchUiLang(next: 'id' | 'en') {
+  const activeLocaleMeta = $derived(getLocaleMeta(hudStore.lang));
+
+  async function switchUiLang(next: SupportedLocale) {
+    langMenuOpen = false;
+    visualLangMenuOpen = false;
     settingsStore.draft.locale = next;
     await hudStore.switchLanguage(next);
   }
@@ -735,8 +748,15 @@
     }
     const onResize = () => clampCurrentPos();
     const onPointerDown = (e: PointerEvent) => {
-      if (styleMenuOpen && styleDropdownEl && !styleDropdownEl.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (styleMenuOpen && styleDropdownEl && !styleDropdownEl.contains(target)) {
         styleMenuOpen = false;
+      }
+      if (langMenuOpen && langDropdownEl && !langDropdownEl.contains(target)) {
+        langMenuOpen = false;
+      }
+      if (visualLangMenuOpen && visualLangDropdownEl && !visualLangDropdownEl.contains(target)) {
+        visualLangMenuOpen = false;
       }
     };
     window.addEventListener('resize', onResize);
@@ -873,28 +893,61 @@
         </h1>
       </div>
 
-      <!-- Right header controls: quick globe language toggle switch + traffic lights -->
+      <!-- Right header controls: compact AAA language dropdown + traffic lights -->
       <div class="flex shrink-0 items-center gap-3">
-        <div
-          class="inline-flex h-[24px] items-center gap-1 rounded-[8px] border border-white/[0.08] bg-white/[0.04] pl-1.5 pr-[2px]"
-          title={hudStore.t('fields.language')}
-        >
-          <span class="text-cyan">
-            <PulseIcon name="globe" size={12} />
-          </span>
-          <div class="inline-flex items-center gap-[2px]">
-            {#each (['id', 'en'] as const) as code}
-              <button
-                type="button"
-                onclick={() => switchUiLang(code)}
-                class="h-[18px] rounded-[6px] px-1.5 font-sans text-[10px] font-bold uppercase tracking-wide transition-colors {hudStore.lang === code
-                  ? 'bg-cyan/22 text-cyan'
-                  : 'text-muted hover:text-ink'}"
-              >
-                {code}
-              </button>
-            {/each}
-          </div>
+        <div bind:this={langDropdownEl} class="relative shrink-0">
+          <button
+            type="button"
+            onclick={() => {
+              langMenuOpen = !langMenuOpen;
+              visualLangMenuOpen = false;
+            }}
+            title={`${hudStore.t('fields.language')}: ${activeLocaleMeta.nativeName}`}
+            class="inline-flex h-[24px] items-center gap-1.5 rounded-[8px] border px-2 font-sans text-[10.5px] font-semibold transition-colors {langMenuOpen
+              ? 'border-cyan/50 bg-cyan/14 text-cyan'
+              : 'border-white/[0.08] bg-white/[0.04] text-ink hover:border-white/20 hover:bg-white/[0.08]'}"
+          >
+            <span class="text-cyan">
+              <PulseIcon name="globe" size={12} />
+            </span>
+            <span class="uppercase tracking-wide">{activeLocaleMeta.shortLabel}</span>
+            <PulseIcon
+              name="chevron-down"
+              size={11}
+              class="text-muted transition-transform duration-150 {langMenuOpen ? 'rotate-180 text-cyan' : ''}"
+            />
+          </button>
+
+          {#if langMenuOpen}
+            <div
+              class="pulse-scroll absolute right-0 top-[calc(100%+6px)] z-50 max-h-[280px] w-[214px] overflow-y-auto rounded-[11px] border border-white/[0.12] p-1"
+              style="background: rgba(11, 14, 20, 0.98);"
+            >
+              {#each SUPPORTED_LOCALES as loc (loc.code)}
+                <button
+                  type="button"
+                  onclick={() => switchUiLang(loc.code)}
+                  class="flex w-full items-center justify-between gap-2 rounded-[7px] px-2 py-[6px] text-left transition-colors {hudStore.lang === loc.code
+                    ? 'bg-cyan/18 text-cyan'
+                    : 'text-secondary hover:bg-white/[0.07] hover:text-ink'}"
+                >
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span
+                      class="inline-flex w-[38px] shrink-0 items-center justify-center rounded-[5px] py-[1px] font-mono text-[9.5px] font-bold uppercase tracking-wide {hudStore.lang === loc.code
+                        ? 'bg-cyan/22 text-cyan'
+                        : 'bg-white/[0.06] text-muted'}"
+                    >
+                      {loc.shortLabel}
+                    </span>
+                    <span class="truncate text-[11.5px] font-medium">{loc.nativeName}</span>
+                  </span>
+                  {#if hudStore.lang === loc.code}
+                    <PulseIcon name="check" size={12} class="shrink-0 text-cyan" />
+                  {/if}
+                </button>
+              {/each}
+            </div>
+          {/if}
         </div>
 
         <div class="h-3.5 w-[1px] bg-white/[0.09]"></div>
@@ -2705,18 +2758,60 @@
                 <div class="truncate text-[10.5px] text-muted">{hudStore.t('fields.language_desc')}</div>
               </div>
             </div>
-            <div class="inline-flex shrink-0 rounded-[8px] bg-white/[0.06] p-[2px]">
-              {#each (['id', 'en'] as const) as code}
-                <button
-                  type="button"
-                  onclick={() => switchUiLang(code)}
-                  class="whitespace-nowrap rounded-[6px] px-3 py-1 text-[11px] font-medium transition-colors {hudStore.lang === code
-                    ? 'bg-cyan/20 text-cyan'
-                    : 'text-secondary hover:text-ink'}"
+            <div bind:this={visualLangDropdownEl} class="relative shrink-0">
+              <button
+                type="button"
+                onclick={() => {
+                  visualLangMenuOpen = !visualLangMenuOpen;
+                  langMenuOpen = false;
+                }}
+                class="flex h-[30px] w-[206px] items-center justify-between gap-2 rounded-[8px] border px-2.5 text-[11px] font-medium transition-colors {visualLangMenuOpen
+                  ? 'border-cyan/50 bg-white/[0.08] text-ink'
+                  : 'border-white/[0.10] bg-white/[0.04] text-ink hover:border-white/20 hover:bg-white/[0.07]'}"
+              >
+                <span class="flex min-w-0 items-center gap-2">
+                  <span class="inline-flex shrink-0 items-center justify-center rounded-[5px] bg-cyan/18 px-1.5 py-[1px] font-mono text-[9.5px] font-bold uppercase tracking-wide text-cyan">
+                    {activeLocaleMeta.shortLabel}
+                  </span>
+                  <span class="truncate">{activeLocaleMeta.nativeName}</span>
+                </span>
+                <PulseIcon
+                  name="chevron-down"
+                  size={12}
+                  class="shrink-0 text-muted transition-transform duration-150 {visualLangMenuOpen ? 'rotate-180 text-cyan' : ''}"
+                />
+              </button>
+
+              {#if visualLangMenuOpen}
+                <div
+                  class="pulse-scroll absolute right-0 top-[calc(100%+4px)] z-40 max-h-[210px] w-[206px] overflow-y-auto rounded-[10px] border border-white/[0.12] p-1"
+                  style="background: rgba(11, 14, 20, 0.98);"
                 >
-                  {hudStore.t(`fields.lang_${code}`)}
-                </button>
-              {/each}
+                  {#each SUPPORTED_LOCALES as loc (loc.code)}
+                    <button
+                      type="button"
+                      onclick={() => switchUiLang(loc.code)}
+                      class="flex w-full items-center justify-between gap-2 rounded-[7px] px-2 py-[5px] text-left transition-colors {hudStore.lang === loc.code
+                        ? 'bg-cyan/18 text-cyan'
+                        : 'text-secondary hover:bg-white/[0.07] hover:text-ink'}"
+                    >
+                      <span class="flex min-w-0 items-center gap-2">
+                        <span
+                          class="inline-flex w-[36px] shrink-0 items-center justify-center rounded-[5px] py-[1px] font-mono text-[9px] font-bold uppercase tracking-wide {hudStore.lang === loc.code
+                            ? 'bg-cyan/22 text-cyan'
+                            : 'bg-white/[0.06] text-muted'}"
+                        >
+                          {loc.shortLabel}
+                        </span>
+                        <span class="truncate text-[11px] font-medium">{loc.nativeName}</span>
+                      </span>
+                      {#if hudStore.lang === loc.code}
+                        <PulseIcon name="check" size={11} class="shrink-0 text-cyan" />
+                      {/if}
+                    </button>
+                  {/each}
+                </div>
+              {/if}
             </div>
           </div>
 

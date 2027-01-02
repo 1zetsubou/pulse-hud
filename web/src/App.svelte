@@ -9,6 +9,7 @@
     startSeatbeltAlarm,
     stopSeatbeltAlarm,
   } from '$lib/audio';
+  import { isSupportedLocale } from '$lib/defaults';
   import { fetchNui, isFiveM } from '$lib/nui';
   import { hudStore } from '$lib/stores/hud.svelte';
   import { settingsStore } from '$lib/stores/settings.svelte';
@@ -79,7 +80,7 @@
 
     switch (payload.action) {
       case 'hud:init': {
-        const initLang = data.lang === 'id' || data.lang === 'en' ? data.lang : undefined;
+        const initLang = isSupportedLocale(data.lang) ? data.lang : undefined;
         if (data.locale) {
           hudStore.setLocale(data.locale as LocaleDict, initLang);
         } else if (initLang) {
@@ -184,7 +185,7 @@
         break;
       }
       case 'hud:setLocale': {
-        const nextLang = data.lang === 'id' || data.lang === 'en' ? data.lang : undefined;
+        const nextLang = isSupportedLocale(data.lang) ? data.lang : undefined;
         hudStore.setLocale((data.locale as LocaleDict) ?? null, nextLang);
         break;
       }

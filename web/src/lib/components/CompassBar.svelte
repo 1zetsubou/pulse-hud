@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import PulseIcon from '$lib/components/icons/PulseIcon.svelte';
-  import type { CompassBarConfig, CompassState } from '$lib/types';
+  import type { CompassBarConfig, CompassState, SupportedLocale } from '$lib/types';
 
   interface Props {
     compass: CompassState;
     config: CompassBarConfig;
     mode?: 'foot' | 'vehicle';
-    lang?: 'en' | 'id';
+    lang?: SupportedLocale;
     accentColor?: string;
     opacity?: number;
   }
@@ -82,12 +82,22 @@
     return dirs[Math.floor(((normalizedSmooth + 22.5) % 360) / 45)];
   });
 
+  const COMPASS_NAMES: Record<SupportedLocale, readonly [string, string, string, string, string, string, string, string]> = {
+    en: ['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'],
+    id: ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'],
+    es: ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'],
+    'pt-br': ['Norte', 'Nordeste', 'Leste', 'Sudeste', 'Sul', 'Sudoeste', 'Oeste', 'Noroeste'],
+    fr: ['Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ouest', 'Ouest', 'Nord-Ouest'],
+    de: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'],
+    tr: ['Kuzey', 'Kuzeydoğu', 'Doğu', 'Güneydoğu', 'Güney', 'Güneybatı', 'Batı', 'Kuzeybatı'],
+    ru: ['Север', 'Сев.-Вост.', 'Восток', 'Юго-Вост.', 'Юг', 'Юго-Зап.', 'Запад', 'Сев.-Зап.'],
+    zh: ['北', '东北', '东', '东南', '南', '西南', '西', '西北'],
+    ja: ['北', '北東', '東', '南東', '南', '南西', '西', '北西'],
+  };
+
   const cardinalFull = $derived.by(() => {
     const idx = Math.floor(((normalizedSmooth + 22.5) % 360) / 45);
-    const names =
-      lang === 'id'
-        ? (['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'] as const)
-        : (['North', 'Northeast', 'East', 'Southeast', 'South', 'Southwest', 'West', 'Northwest'] as const);
+    const names = COMPASS_NAMES[lang] ?? COMPASS_NAMES.en;
     return names[idx];
   });
 
@@ -100,25 +110,18 @@
     return { x: CX + Math.cos(rad) * r, y: CY + Math.sin(rad) * r };
   }
 
-  const ringCardinals = $derived(
-    (lang === 'id'
-      ? [
-          { deg: 0, text: 'Utara', north: true },
-          { deg: 90, text: 'Timur', north: false },
-          { deg: 180, text: 'Selatan', north: false },
-          { deg: 270, text: 'Barat', north: false },
-        ]
-      : [
-          { deg: 0, text: 'North', north: true },
-          { deg: 90, text: 'East', north: false },
-          { deg: 180, text: 'South', north: false },
-          { deg: 270, text: 'West', north: false },
-        ]
-    ).map((rc) => {
+  const ringCardinals = $derived.by(() => {
+    const names = COMPASS_NAMES[lang] ?? COMPASS_NAMES.en;
+    return [
+      { deg: 0, text: names[0], north: true },
+      { deg: 90, text: names[2], north: false },
+      { deg: 180, text: names[4], north: false },
+      { deg: 270, text: names[6], north: false },
+    ].map((rc) => {
       const p = dialPolar(rc.deg, 57.2);
       return { ...rc, x: p.x, y: p.y };
-    })
-  );
+    });
+  });
 
   // Explicit display mode driven by HudCanvas (separate Foot Dial vs Vehicle Frosted Ice Bar positions)
   const useCircularFootDial = $derived(mode === 'foot');

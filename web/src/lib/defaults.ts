@@ -14,8 +14,39 @@ import type {
   SpeedoVehicleType,
   StatusIndicatorId,
   StatusLayout,
+  SupportedLocale,
   WeaponStyle,
 } from './types';
+
+export interface LocaleOption {
+  code: SupportedLocale;
+  shortLabel: string;
+  nativeName: string;
+  englishName: string;
+}
+
+export const SUPPORTED_LOCALES: LocaleOption[] = [
+  { code: 'en', shortLabel: 'EN', nativeName: 'English', englishName: 'English' },
+  { code: 'id', shortLabel: 'ID', nativeName: 'Bahasa Indonesia', englishName: 'Indonesian' },
+  { code: 'es', shortLabel: 'ES', nativeName: 'Español', englishName: 'Spanish' },
+  { code: 'pt-br', shortLabel: 'PT-BR', nativeName: 'Português (BR)', englishName: 'Portuguese (Brazil)' },
+  { code: 'fr', shortLabel: 'FR', nativeName: 'Français', englishName: 'French' },
+  { code: 'de', shortLabel: 'DE', nativeName: 'Deutsch', englishName: 'German' },
+  { code: 'tr', shortLabel: 'TR', nativeName: 'Türkçe', englishName: 'Turkish' },
+  { code: 'ru', shortLabel: 'RU', nativeName: 'Русский', englishName: 'Russian' },
+  { code: 'zh', shortLabel: 'ZH', nativeName: '简体中文', englishName: 'Chinese (Simplified)' },
+  { code: 'ja', shortLabel: 'JA', nativeName: '日本語', englishName: 'Japanese' },
+];
+
+const SUPPORTED_LOCALE_SET = new Set<string>(SUPPORTED_LOCALES.map((l) => l.code));
+
+export function isSupportedLocale(value: unknown): value is SupportedLocale {
+  return typeof value === 'string' && SUPPORTED_LOCALE_SET.has(value);
+}
+
+export function getLocaleMeta(code: string): LocaleOption {
+  return SUPPORTED_LOCALES.find((l) => l.code === code) ?? SUPPORTED_LOCALES[0];
+}
 
 export const MINIMAP_SHAPES: MinimapShape[] = ['circle', 'square', 'rectangle'];
 export const PLAYER_INFO_STYLES: PlayerInfoStyle[] = [

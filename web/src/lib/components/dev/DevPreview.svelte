@@ -1,22 +1,25 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import PulseIcon from '$lib/components/icons/PulseIcon.svelte';
-  import { HUD_STYLES, MINIMAP_SHAPES, PLAYER_INFO_ALIGNS, PLAYER_INFO_STYLES, STATUS_LAYOUTS, WEAPON_STYLES } from '$lib/defaults';
+  import { HUD_STYLES, MINIMAP_SHAPES, PLAYER_INFO_ALIGNS, PLAYER_INFO_STYLES, STATUS_LAYOUTS, SUPPORTED_LOCALES, WEAPON_STYLES, getLocaleMeta, isSupportedLocale } from '$lib/defaults';
   import { resolveCvtDriveMode, resolveDriveMode, type CvtDriveModeKey, type DriveModeKey } from '$lib/speedoPhysics';
   import { hudStore } from '$lib/stores/hud.svelte';
   import { settingsStore } from '$lib/stores/settings.svelte';
   import SliderRow from '$lib/components/settings/SliderRow.svelte';
   import ToggleRow from '$lib/components/settings/ToggleRow.svelte';
   import DashIconGallery from './DashIconGallery.svelte';
-  import type { LocaleDict, UiMode, VoiceState } from '$lib/types';
+  import type { LocaleDict, SupportedLocale, UiMode, VoiceState } from '$lib/types';
 
   type Backdrop = 'dark' | 'night' | 'day' | 'none';
-  type Lang = 'en' | 'id';
+  type Lang = SupportedLocale;
   type DevTab = 'stage' | 'vitals' | 'player' | 'comms' | 'speedo';
   type SpeedoSimMode = 'off' | 'auto' | 'accel' | 'brake';
 
   let open = $state(false);
   let showDashGallery = $state(false);
+  let langMenuOpen = $state(false);
+  let langDropdownEl: HTMLDivElement | undefined = $state();
+  const activeLocaleMeta = $derived(getLocaleMeta(hudStore.lang));
   let tab = $state<DevTab>('speedo');
   let backdrop = $state<Backdrop>('dark');
   let simMode = $state<SpeedoSimMode>('off');
@@ -1365,19 +1368,23 @@
     }
   }
 
+  const devLocaleModules = import.meta.glob('../../../../../locales/*.json');
+
   async function fetchDevLocale(nextLang: Lang): Promise<LocaleDict | null> {
     try {
-      const mod =
-        nextLang === 'id'
-          ? await import('../../../../../locales/id.json')
-          : await import('../../../../../locales/en.json');
-      return mod.default as LocaleDict;
+      const loader =
+        devLocaleModules[`../../../../../locales/${nextLang}.json`] ??
+        devLocaleModules['../../../../../locales/en.json'];
+      if (!loader) return null;
+      const mod = (await loader()) as { default?: LocaleDict };
+      return mod.default ?? null;
     } catch {
       return null;
     }
   }
 
   async function loadLocale(nextLang: Lang) {
+    langMenuOpen = false;
     settingsStore.draft.locale = nextLang;
     await hudStore.switchLanguage(nextLang);
   }
@@ -1447,13 +1454,20 @@
   });
 
   onMount(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (langMenuOpen && langDropdownEl && !langDropdownEl.contains(e.target as Node)) {
+        langMenuOpen = false;
+      }
+    };
     window.addEventListener('keydown', handleShortcut);
+    window.addEventListener('pointerdown', onPointerDown);
     hudStore.registerDevLocaleLoader(fetchDevLocale);
     const savedLoc = settingsStore.saved.locale;
-    const initialLang: Lang = savedLoc === 'en' || savedLoc === 'id' ? savedLoc : 'id';
+    const initialLang: Lang = isSupportedLocale(savedLoc) ? savedLoc : 'id';
     void hudStore.switchLanguage(initialLang);
     return () => {
       window.removeEventListener('keydown', handleShortcut);
+      window.removeEventListener('pointerdown', onPointerDown);
       stopSpeedoSim();
     };
   });
@@ -1545,7 +1559,7 @@
   <!-- Overhauled Draggable, Width-Expandable, Scroll-Safe Dev Studio Panel -->
   <div
     bind:this={panelEl}
-    class="fixed z-[65] flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden rounded-[16px] border border-white/[0.11] transition-[width] duration-200 {wide ? 'w-[464px]' : 'w-[364px]'}"
+    class="fixed z-[65] flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden rounded-[16px] border border-white/[0.11] transition-[width] duration-200 {wide ? 'w-[464px]' : 'w-[388px]'}"
     style="
       left: {panelX}px;
       top: {panelY}px;
@@ -1555,7 +1569,7 @@
     <!-- Draggable Sticky Header (double-click resets position) -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
-      class="flex shrink-0 cursor-move items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2.5 select-none"
+      class="flex shrink-0 cursor-move items-center justify-between gap-2 border-b border-white/[0.06] px-3 py-2.5 select-none"
       onpointerdown={startPanelDrag}
       onpointermove={movePanelDrag}
       onpointerup={endPanelDrag}
@@ -1563,17 +1577,17 @@
       ondblclick={resetPanelPos}
       title="Drag to move · Double-click to reset position"
     >
-      <div class="flex items-center gap-2">
-        <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan/14 text-cyan">
+      <div class="flex min-w-0 items-center gap-2">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-cyan/14 text-cyan">
           <PulseIcon name="wrench" size={13} />
         </span>
-        <div class="flex items-center gap-1.5">
-          <span class="text-[12.5px] font-semibold tracking-tight text-ink">Pulse Studio</span>
-          <span class="rounded bg-cyan/15 px-1.5 py-[1px] font-mono text-[8.5px] font-bold text-cyan">DEV</span>
+        <div class="flex min-w-0 items-center gap-1.5">
+          <span class="whitespace-nowrap text-[12px] font-semibold tracking-tight text-ink">Pulse Studio</span>
+          <span class="shrink-0 rounded bg-cyan/15 px-1 py-[1px] font-mono text-[8px] font-bold text-cyan">DEV</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-1">
+      <div class="flex shrink-0 items-center gap-1">
         <button
           type="button"
           onclick={() => toggleAllSectionsInCurrentTab(!allTabSectionsExpanded)}
@@ -1616,18 +1630,54 @@
         >
           Icons
         </button>
-        <div class="flex rounded-lg bg-white/[0.06] p-[2px]">
-          {#each ['en', 'id'] as code}
-            <button
-              type="button"
-              onclick={() => loadLocale(code as Lang)}
-              class="rounded-md px-1.5 py-[2px] font-sans text-[9.5px] font-semibold uppercase transition-colors {hudStore.lang === code
-                ? 'bg-white/[0.16] text-ink'
-                : 'text-muted hover:text-secondary'}"
+        <div bind:this={langDropdownEl} class="relative shrink-0">
+          <button
+            type="button"
+            onclick={() => (langMenuOpen = !langMenuOpen)}
+            aria-label="Dev Preview Language"
+            title={`Language: ${activeLocaleMeta.nativeName}`}
+            class="flex h-6 items-center gap-1 rounded-lg border px-1.5 font-sans text-[9.5px] font-semibold uppercase transition-colors {langMenuOpen
+              ? 'border-cyan/50 bg-cyan/15 text-cyan'
+              : 'border-white/[0.08] bg-white/[0.05] text-ink hover:bg-white/[0.10]'}"
+          >
+            <span>{activeLocaleMeta.shortLabel}</span>
+            <PulseIcon
+              name="chevron-down"
+              size={10}
+              class="text-muted transition-transform duration-150 {langMenuOpen ? 'rotate-180 text-cyan' : ''}"
+            />
+          </button>
+
+          {#if langMenuOpen}
+            <div
+              class="pulse-scroll absolute right-0 top-[calc(100%+5px)] z-50 max-h-[260px] w-[196px] overflow-y-auto rounded-[10px] border border-white/[0.12] p-1"
+              style="background: rgba(11, 14, 20, 0.98);"
             >
-              {code}
-            </button>
-          {/each}
+              {#each SUPPORTED_LOCALES as loc (loc.code)}
+                <button
+                  type="button"
+                  onclick={() => loadLocale(loc.code)}
+                  class="flex w-full items-center justify-between gap-2 rounded-[7px] px-2 py-[5px] text-left transition-colors {hudStore.lang === loc.code
+                    ? 'bg-cyan/18 text-cyan'
+                    : 'text-secondary hover:bg-white/[0.07] hover:text-ink'}"
+                >
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span
+                      class="inline-flex w-[36px] shrink-0 items-center justify-center rounded-[5px] py-[1px] font-mono text-[9px] font-bold uppercase tracking-wide {hudStore.lang === loc.code
+                        ? 'bg-cyan/22 text-cyan'
+                        : 'bg-white/[0.06] text-muted'}"
+                    >
+                      {loc.shortLabel}
+                    </span>
+                    <span class="truncate text-[11px] font-medium">{loc.nativeName}</span>
+                  </span>
+                  {#if hudStore.lang === loc.code}
+                    <PulseIcon name="check" size={11} class="shrink-0 text-cyan" />
+                  {/if}
+                </button>
+              {/each}
+            </div>
+          {/if}
         </div>
         <button
           type="button"

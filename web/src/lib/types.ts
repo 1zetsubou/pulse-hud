@@ -67,7 +67,8 @@ export type WeaponStyle =
   | 'compact';
 export type SpeedUnit = 'kmh' | 'mph';
 export type ClockMode = 'game' | 'real';
-export type HudLocale = 'auto' | 'en' | 'id';
+export type SupportedLocale = 'en' | 'id' | 'es' | 'pt-br' | 'fr' | 'de' | 'tr' | 'ru' | 'zh' | 'ja';
+export type HudLocale = 'auto' | SupportedLocale;
 export type SpeedoModelId =
   | 'lfa'
   | 's2000'

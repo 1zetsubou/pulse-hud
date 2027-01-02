@@ -9,6 +9,7 @@ import {
   WEAPON_STYLES,
   clamp,
   deepClone,
+  isSupportedLocale,
   minimapAspect,
 } from '$lib/defaults';
 import { fetchNui, isFiveM } from '$lib/nui';
@@ -154,7 +155,7 @@ class SettingsStore {
       merged.clusters.status.direction = 'row';
     }
     merged.clockMode = merged.clockMode === 'real' ? 'real' : 'game';
-    merged.locale = merged.locale === 'en' || merged.locale === 'id' ? merged.locale : 'auto';
+    merged.locale = isSupportedLocale(merged.locale) ? merged.locale : 'auto';
     for (const vt of SPEEDO_VEHICLE_TYPES) {
       const allowed = SPEEDO_MODELS_BY_TYPE[vt];
       if (allowed.length > 0 && !allowed.includes(merged.speedo.models[vt])) {

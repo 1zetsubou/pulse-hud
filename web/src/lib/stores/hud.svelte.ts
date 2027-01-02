@@ -1,15 +1,17 @@
-import { FALLBACK_LOCALE } from '$lib/defaults';
+import { FALLBACK_LOCALE, isSupportedLocale } from '$lib/defaults';
 import { fetchNui, isFiveM } from '$lib/nui';
 import type {
   BalanceDeltaEntry,
   CompassState,
   CustomStatusItem,
   FuelState,
+  HudLocale,
   KeybindEntry,
   LocaleDict,
   PlayerInfoState,
   SpeedoModelId,
   SpeedoVehicleType,
+  SupportedLocale,
   TripPopEntry,
   UiMode,
   VehicleControlsState,
@@ -28,9 +30,9 @@ class HudStore {
   cinematic = $state(false);
   fuelProvider = $state('native');
   vvaRpmThreshold = $state(0.62);
-  lang = $state<'en' | 'id'>('en');
+  lang = $state<SupportedLocale>('en');
   locale = $state<LocaleDict>(FALLBACK_LOCALE);
-  private devLocaleLoader: ((lang: 'en' | 'id') => Promise<LocaleDict | null>) | null = null;
+  private devLocaleLoader: ((lang: SupportedLocale) => Promise<LocaleDict | null>) | null = null;
   crashSeq = $state(0);
   crashForce = $state(0);
   tripPops = $state<TripPopEntry[]>([]);
@@ -412,8 +414,8 @@ class HudStore {
     return this.locale[group]?.[item] ?? FALLBACK_LOCALE[group]?.[item] ?? key;
   }
 
-  setLocale(dict?: LocaleDict | null, nextLang?: 'en' | 'id'): void {
-    if (nextLang === 'en' || nextLang === 'id') {
+  setLocale(dict?: LocaleDict | null, nextLang?: SupportedLocale): void {
+    if (isSupportedLocale(nextLang)) {
       this.lang = nextLang;
     }
     if (!dict) return;
@@ -427,24 +429,29 @@ class HudStore {
     this.locale = merged;
   }
 
-  registerDevLocaleLoader(loader: (lang: 'en' | 'id') => Promise<LocaleDict | null>): void {
+  registerDevLocaleLoader(loader: (lang: SupportedLocale) => Promise<LocaleDict | null>): void {
     this.devLocaleLoader = loader;
   }
 
-  async switchLanguage(next: 'en' | 'id' | 'auto'): Promise<void> {
-    if (next === 'en' || next === 'id') {
+  async switchLanguage(next: HudLocale): Promise<void> {
+    if (isSupportedLocale(next)) {
       this.lang = next;
     }
     if (isFiveM) {
-      const res = await fetchNui<{ ok: boolean; lang?: 'en' | 'id'; locale?: LocaleDict }>('setLocale', {
+      const res = await fetchNui<{ ok: boolean; lang?: SupportedLocale; locale?: LocaleDict }>('setLocale', {
         lang: next,
       });
       if (res?.locale) {
-        this.setLocale(res.locale, res.lang ?? (next === 'auto' ? this.lang : next));
+        const resolved = isSupportedLocale(res.lang)
+          ? res.lang
+          : isSupportedLocale(next)
+            ? next
+            : this.lang;
+        this.setLocale(res.locale, resolved);
       }
       return;
     }
-    const target: 'en' | 'id' = next === 'id' ? 'id' : 'en';
+    const target: SupportedLocale = isSupportedLocale(next) ? next : 'en';
     this.lang = target;
     if (this.devLocaleLoader) {
       const dict = await this.devLocaleLoader(target);

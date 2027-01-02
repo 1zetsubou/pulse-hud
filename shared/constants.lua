@@ -73,6 +73,14 @@ PulseConstants = {
         auto = true,
         en = true,
         id = true,
+        es = true,
+        ['pt-br'] = true,
+        fr = true,
+        de = true,
+        tr = true,
+        ru = true,
+        zh = true,
+        ja = true,
     },
 
     PlayerInfoStyles = {

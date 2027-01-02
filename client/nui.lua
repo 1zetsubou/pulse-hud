@@ -65,6 +65,50 @@ local WEAPON_KEYS = {
     'equipped', 'hash', 'weaponKey', 'name', 'clipAmmo', 'reserveAmmo', 'maxClip', 'isMelee', 'infiniteAmmo',
 }
 
+local LOCALE_ALIASES = {
+    pt = 'pt-br',
+    ['pt_br'] = 'pt-br',
+    ['pt-pt'] = 'pt-br',
+    ['zh-cn'] = 'zh',
+    ['zh_cn'] = 'zh',
+    ['zh-tw'] = 'zh',
+    ['zh_tw'] = 'zh',
+    ['zh-hans'] = 'zh',
+    ['ja-jp'] = 'ja',
+    ['ja_jp'] = 'ja',
+    jp = 'ja',
+    ['es-es'] = 'es',
+    ['es-mx'] = 'es',
+    ['es-419'] = 'es',
+    ['fr-fr'] = 'fr',
+    ['de-de'] = 'de',
+    ['tr-tr'] = 'tr',
+    ['ru-ru'] = 'ru',
+    ['id-id'] = 'id',
+    ['en-us'] = 'en',
+    ['en-gb'] = 'en',
+}
+
+---@param raw any
+---@return string?
+local function normalizeLocaleCode(raw)
+    if type(raw) ~= 'string' or raw == '' then return nil end
+    local code = raw:lower():gsub('_', '-')
+    if code == 'auto' then return nil end
+    local mapped = LOCALE_ALIASES[code] or code
+    if PulseConstants.Locales[mapped] and mapped ~= 'auto' then
+        return mapped
+    end
+    local base = mapped:match('^([a-z]+)%-')
+    if base then
+        local baseMapped = LOCALE_ALIASES[base] or base
+        if PulseConstants.Locales[baseMapped] and baseMapped ~= 'auto' then
+            return baseMapped
+        end
+    end
+    return nil
+end
+
 ---@param lang string
 ---@return table?
 local function readLocaleFile(lang)
@@ -81,10 +125,7 @@ end
 ---@return table, string
 local function loadMergedLocale(preferred)
     local fallback = readLocaleFile('en') or {}
-    local target = (preferred == 'en' or preferred == 'id') and preferred or GetConvar('ox:locale', 'en')
-    if target ~= 'en' and target ~= 'id' then
-        target = 'en'
-    end
+    local target = normalizeLocaleCode(preferred) or normalizeLocaleCode(GetConvar('ox:locale', 'en')) or 'en'
     if target == 'en' then return fallback, 'en' end
     local localized = readLocaleFile(target)
     if not localized then return fallback, 'en' end
